@@ -12,7 +12,7 @@
     <modules>
         <module>backend/eureka</module>
         <module>backend/api-gateway</module>
-        <module>user-service</module>
+        <module>backend/user-service</module>
         <module>backend/schedule-service</module>
         <module>backend/communication-service</module>
     </modules>
