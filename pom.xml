@@ -14,6 +14,6 @@
         <module>backend/api-gateway</module>
         <module>user-service</module>
         <module>backend/schedule-service</module>
-        <module>communication-service</module>
+        <module>backend/communication-service</module>
     </modules>
 </project>
