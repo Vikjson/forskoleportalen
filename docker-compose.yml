@@ -11,5 +11,18 @@ services:
     volumes:
       - communication-data:/var/lib/mysql
 
+  schedule-db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: schedule_db
+      MYSQL_USER: forskola
+      MYSQL_PASSWORD: forskola
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3308:3306"
+    volumes:
+      - schedule-data:/var/lib/mysql
+
 volumes:
   communication-data:
+  schedule-data:
