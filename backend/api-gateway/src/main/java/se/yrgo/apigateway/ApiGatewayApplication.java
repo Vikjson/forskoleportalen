@@ -10,4 +10,18 @@ public class ApiGatewayApplication {
 		SpringApplication.run(ApiGatewayApplication.class, args);
 	}
 
+    @Bean
+    public RouteLocator routes(RouteLocatorBuilder builder) {
+        return builder.routes()
+                .route("user-service", r -> r
+                        .path("/api/auth/**", "/api/users/**", "/api/classes/**", "/api/children/**")
+                        .uri("lb://user-service"))
+                .route("schedule-service", r -> r
+                        .path("/api/schedules/**", "/api/attendance/**", "/api/absences/**")
+                        .uri("lb://schedule-service"))
+                .route("communication-service", r -> r
+                        .path("/api/announcements/**", "/api/groups/**", "/api/blog/**", "/api/notifications/**")
+                        .uri("lb://communication-service"))
+                .build();
+    }
 }
