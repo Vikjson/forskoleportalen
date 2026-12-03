@@ -1,4 +1,26 @@
+x-service-env: &service-env
+  EUREKA_URL: http://eureka-server:8761/eureka
+#  ACTIVEMQ_URL: tcp://activemq:61616
+#  ACTIVEMQ_USER: admin
+#  ACTIVEMQ_PASSWORD: admin
+  REDIS_HOST: redis
+  TZ: Europe/Stockholm
+  DB_USER: forskola
+  DB_PASSWORD: forskola
+
+x-mysql-health: &mysql-health
+  test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+  interval: 5s
+  timeout: 5s
+  retries: 30
+
+
 services:
+  eureka-server:
+    build: ./backend/eureka
+    ports:
+      - "8761:8761"
+
   communication-db:
     image: mysql:8.4
     environment:
@@ -23,6 +45,36 @@ services:
     volumes:
       - schedule-data:/var/lib/mysql
 
+  user-db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: user_db
+      MYSQL_USER: forskola
+      MYSQL_PASSWORD: forskola
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+    volumes:
+      - user-data:/var/lib/mysql
+    healthcheck: *mysql-health
+
+  user-service:
+    build: ./backend/user-service
+    environment:
+      <<: *service-env
+      DB_URL: jdbc:mysql://user-db:3306/user_db
+    depends_on:
+      user-db:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+#      activemq:
+#        condition: service_started
+#      redis:
+#        condition: service_started
+    restart: on-failure
+
 volumes:
   communication-data:
   schedule-data:
+  user-data:
