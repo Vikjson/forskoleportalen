@@ -16,6 +16,11 @@ x-mysql-health: &mysql-health
 
 
 services:
+  eureka-server:
+    build: ./backend/eureka
+    ports:
+      - "8761:8761"
+
   communication-db:
     image: mysql:8.4
     environment:
@@ -61,8 +66,8 @@ services:
     depends_on:
       user-db:
         condition: service_healthy
-#      eureka-server:
-#        condition: service_started
+      eureka-server:
+        condition: service_started
 #      activemq:
 #        condition: service_started
 #      redis:
