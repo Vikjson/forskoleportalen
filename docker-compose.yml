@@ -57,7 +57,7 @@ services:
     build: ./backend/user-service
     environment:
       <<: *service-env
-      DB_URL: jdbc:mysql://user-db:3306/user_db
+      DB_URL: jdbc:mysql://user-db:3307/user_db
     depends_on:
       user-db:
         condition: service_healthy
