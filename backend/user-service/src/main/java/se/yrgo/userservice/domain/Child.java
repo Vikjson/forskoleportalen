@@ -19,7 +19,7 @@ public record Child(
 
         @ManyToOne
         @JoinColumn(name = "child_id")
-        SchoolClass enrolledClass
+        SchoolGroup enrolledClass
 ) {
 
 }

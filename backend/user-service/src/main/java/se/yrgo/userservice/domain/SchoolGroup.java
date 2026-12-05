@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 import java.util.Set;
 
 @Entity
-public record SchoolClass(
+public record SchoolGroup(
         @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)
         Long id,
