@@ -10,16 +10,14 @@ public record User(
         @GeneratedValue(strategy = GenerationType.IDENTITY)
         Long id,
         String username,
-        @ManyToMany
-        @JoinTable(
-                name = "user_roles",
-                joinColumns = @JoinColumn(name = "user_id"),
-                inverseJoinColumns = @JoinColumn(name = "role_id")
-        )
-        Set<Role> roles
+        @Enumerated(EnumType.STRING)
+        Role role
 ) {
 
-
-
+    public enum Role {
+        ADMIN,
+        PARENT,
+        TEACHER
+    }
 }
 
