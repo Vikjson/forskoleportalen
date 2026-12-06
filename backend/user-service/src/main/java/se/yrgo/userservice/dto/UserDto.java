@@ -7,10 +7,10 @@ import java.util.Set;
 
 public record UserDto(
         Long id,
-        String username,
-        String fullName,
         String email,
-        Role role,
-        Set<Child> children
+        String firstName,
+        String lastName,
+        String phone,
+        Role role
 ) {
 }
