@@ -10,6 +10,16 @@ public record SchoolGroup(
         @GeneratedValue(strategy = GenerationType.IDENTITY)
         Long id,
         String className,
+        String description,
+
+        @ManyToMany
+        @JoinTable(
+                name = "teachers_groups",
+                joinColumns = @JoinColumn(name = "schoolgroup_id"),
+                inverseJoinColumns = @JoinColumn(name = "user_id")
+        )
+        Set<User> teachers,
+
         @OneToMany(mappedBy = "enrolledClass")
         Set<Child> childrenInClass
 ) {

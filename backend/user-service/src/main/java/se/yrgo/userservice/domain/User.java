@@ -9,10 +9,11 @@ public record User(
         @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)
         Long id,
-        String username,
-        String fullName,
         String email,
-        String personalIdentityNumber,
+        String firstName,
+        String lastName,
+        String phone,
+//        String personalIdentityNumber,
         @Enumerated(EnumType.STRING)
         Role role,
 
@@ -22,7 +23,10 @@ public record User(
                 joinColumns = @JoinColumn(name = "user_id"),
                 inverseJoinColumns = @JoinColumn(name = "child_id")
         )
-        Set<Child> children
+        Set<Child> children,
+
+        @ManyToMany(mappedBy = "teachers")
+        Set<SchoolGroup> teacherForGroups
 ) {
 }
 
