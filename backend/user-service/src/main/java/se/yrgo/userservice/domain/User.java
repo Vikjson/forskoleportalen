@@ -34,6 +34,14 @@ public class User {
     public User() {
     }
 
+    public User(String email, String firstName, String lastName, String phone, Role role) {
+        this.email = email;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.phone = phone;
+        this.role = role;
+    }
+
     public Long getId() {
         return id;
     }

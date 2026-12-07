@@ -6,9 +6,11 @@ import se.yrgo.userservice.domain.Role;
 import se.yrgo.userservice.domain.User;
 import se.yrgo.userservice.dto.DtoMapper;
 import se.yrgo.userservice.dto.UserDto;
+import se.yrgo.userservice.error.UserNotFoundException;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class UserService {
@@ -29,5 +31,18 @@ public class UserService {
         }
 
         return users.stream().map(DtoMapper::toDto).toList();
+    }
+
+    public UserDto findById(Long id) {
+        if (id < 1) {
+            throw new IllegalArgumentException("Invalid ID parameter");
+        }
+
+        Optional<User> user = userRepository.findById(id);
+        if (user.isEmpty()) {
+            throw new UserNotFoundException(id);
+        }
+
+        return DtoMapper.toDto(user.get());
     }
 }

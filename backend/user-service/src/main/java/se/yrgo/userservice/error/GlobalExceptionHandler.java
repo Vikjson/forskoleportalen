@@ -32,6 +32,15 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 //        return problem(HttpStatus.BAD_REQUEST, "Invalid request", ex.getMessage(), "VALIDATION_FAILED");
 //    }
 
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ProblemDetail handleIllegalArgEx(IllegalArgumentException ex) {
+        log.info("Invalid argument encountered: {}", ex.getMessage());
+        return problem(
+                HttpStatus.BAD_REQUEST,
+                "Invalid request parameters",
+                "Verify your request parameters",
+                "ILLEGAL_ARG");
+    }
 
     @ExceptionHandler(Exception.class)
     public ProblemDetail handleUnexpected(Exception ex) {

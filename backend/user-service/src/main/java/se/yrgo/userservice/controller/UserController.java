@@ -1,10 +1,12 @@
 package se.yrgo.userservice.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.jspecify.annotations.NonNull;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import se.yrgo.userservice.domain.User;
 import se.yrgo.userservice.dto.UserDto;
+import se.yrgo.userservice.error.UserNotFoundException;
 import se.yrgo.userservice.service.UserService;
 
 import java.util.List;
@@ -22,4 +24,15 @@ public class UserController {
     public List<UserDto> getAll(@RequestParam(required = false) String role) {
         return userService.findAll(role);
     }
+
+    @GetMapping("/{id}")
+    public UserDto getById(@PathVariable @NonNull Long id) {
+        return userService.findById(id);
+    }
+
+//    @PostMapping
+//    public ResponseEntity<UserDto> createUser(@RequestBody @NonNull User user) {
+//        UserDto dto = userService.create(user);
+//        return ResponseEntity.status(HttpStatus.CREATED).body()
+//    }
 }
