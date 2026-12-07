@@ -5,23 +5,45 @@ import jakarta.persistence.*;
 import java.util.Set;
 
 @Entity
-public record SchoolGroup(
-        @Id
-        @GeneratedValue(strategy = GenerationType.IDENTITY)
-        Long id,
-        @Column(nullable = false, unique = true)
-        String className,
-        String description,
+public class SchoolGroup {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    Long id;
+    @Column(nullable = false, unique = true)
+    String className;
+    String description;
 
-        @ManyToMany
-        @JoinTable(
-                name = "teachers_groups",
-                joinColumns = @JoinColumn(name = "schoolgroup_id"),
-                inverseJoinColumns = @JoinColumn(name = "user_id")
-        )
-        Set<User> teachers,
+    @ManyToMany
+    @JoinTable(
+            name = "teachers_groups",
+            joinColumns = @JoinColumn(name = "schoolgroup_id"),
+            inverseJoinColumns = @JoinColumn(name = "user_id")
+    )
+    Set<User> teachers;
 
-        @OneToMany(mappedBy = "enrolledClass")
-        Set<Child> childrenInClass
-) {
+    @OneToMany(mappedBy = "enrolledClass")
+    Set<Child> childrenInClass;
+
+    public SchoolGroup() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getClassName() {
+        return className;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public Set<User> getTeachers() {
+        return teachers;
+    }
+
+    public Set<Child> getChildrenInClass() {
+        return childrenInClass;
+    }
 }
