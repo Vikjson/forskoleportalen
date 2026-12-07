@@ -1,7 +1,7 @@
 create table child
 (
     id         bigint       not null auto_increment,
-    class_id   bigint,
+    class_id   bigint       not null,
     first_name varchar(255) not null,
     last_name  varchar(255) not null,
     primary key (id)
