@@ -23,6 +23,11 @@ services:
     build: ./backend/eureka
     ports:
       - "8761:8761"
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8761/actuator/health" ]
+      interval: 5s
+      timeout: 5s
+      retries: 30
 
   api-gateway:
     build: ./backend/api-gateway
@@ -31,7 +36,9 @@ services:
     ports:
       - "8080:8080"
     depends_on:
-      - eureka-server
+      eureka-server:
+        condition: service_healthy
+
 
   communication-db:
     image: mysql:8.4
@@ -79,7 +86,7 @@ services:
       user-db:
         condition: service_healthy
       eureka-server:
-        condition: service_started
+        condition: service_healthy
 #      activemq:
 #        condition: service_started
 #      redis:
