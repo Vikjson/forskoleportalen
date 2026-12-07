@@ -9,6 +9,7 @@ public record SchoolGroup(
         @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)
         Long id,
+        @Column(nullable = false, unique = true)
         String className,
         String description,
 

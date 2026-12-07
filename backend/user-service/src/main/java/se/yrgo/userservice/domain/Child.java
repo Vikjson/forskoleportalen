@@ -10,16 +10,18 @@ public record Child(
         @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)
         Long id,
-        String fullName,
-        String personalIdentityNumber,
+        @Column(nullable = false)
+        String firstName,
+        @Column(nullable = false)
+        String lastName,
+//        String personalIdentityNumber,
 
         @JsonIgnore
         @ManyToMany(mappedBy = "children")
         Set<User> guardians,
 
         @ManyToOne
-        @JoinColumn(name = "child_id")
+        @JoinColumn(name = "class_id")
         SchoolGroup enrolledClass
 ) {
-
 }
