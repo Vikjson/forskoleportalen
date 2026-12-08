@@ -22,7 +22,7 @@ public class Child {
     private Set<User> guardians;
 
     @ManyToOne
-    @JoinColumn(name = "class_id")
+    @JoinColumn(name = "class_id", nullable = false)
     private SchoolGroup enrolledClass;
 
     public Child() {
