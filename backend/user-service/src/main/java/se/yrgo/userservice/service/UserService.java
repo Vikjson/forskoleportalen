@@ -2,6 +2,7 @@ package se.yrgo.userservice.service;
 
 import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import se.yrgo.userservice.data.UserRepository;
 import se.yrgo.userservice.domain.Role;
 import se.yrgo.userservice.domain.User;
@@ -17,6 +18,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 @Service
+@Transactional
 public class UserService {
     private final UserRepository userRepository;
 
@@ -44,7 +46,7 @@ public class UserService {
 
         Optional<User> user = userRepository.findById(id);
         if (user.isEmpty()) {
-            throw new UserNotFoundException(id);
+            throw new UserNotFoundException(String.format("User with ID %d not found.", id));
         }
 
         return DtoMapper.toDto(user.get());
@@ -57,10 +59,26 @@ public class UserService {
 
         Optional<User> user = userRepository.findByEmail(email);
         if (user.isEmpty()) {
-            throw new UserNotFoundException(null);
+            throw new UserNotFoundException(String.format("User with email %s not found.", email));
         }
 
         return DtoMapper.toDto(user.get());
+    }
+
+    public UserDto update(@NonNull Long id, @NonNull User user) {
+        User existing = userRepository.findById(id).orElseThrow(() ->
+                new UserNotFoundException("User not found. Unable to update."));
+
+        validateUserBody(user);
+
+        existing.setEmail(user.getEmail());
+        existing.setFirstName(user.getFirstName());
+        existing.setLastName(user.getLastName());
+        existing.setPhone(user.getPhone());
+        existing.setRole(user.getRole());
+
+        var created = userRepository.save(existing);
+        return DtoMapper.toDto(created);
     }
 
     public UserDto create(@NonNull User user) {
@@ -85,11 +103,9 @@ public class UserService {
             return false;
         }
 
-        if (found.get().equals(user)) {
-            return true;
-        }
-        return false;
+        return true;
     }
+
 
     private void validateUserBody(@NonNull User user) {
         validateUserEmail(user.getEmail());
@@ -136,9 +152,15 @@ public class UserService {
         if (!email.matches(emailRegex)) {
             throw new IllegalArgumentException("Invalid email format.");
         }
+    }
 
-        if (userRepository.findByEmail(email).isPresent()) {
-            throw new EntityExistsException("Email already registered on an existing user.");
-        }
+    public void delete(Long id) {
+        User user = userRepository.findById(id).orElseThrow(() ->
+                new UserNotFoundException("Deletion failed: User does not exist."));
+
+//        childRepository.findByParentsId(id).forEach(c -> c.getParents().remove(user));
+//        classRepository.findByTeachersId(id).forEach(c -> c.getTeachers().remove(user));
+
+        userRepository.delete(user);
     }
 }

@@ -34,4 +34,15 @@ public class UserController {
         UserDto dto = userService.create(user);
         return ResponseEntity.status(HttpStatus.CREATED).body(dto);
     }
+
+    @PutMapping("/{id}")
+    public UserDto update(@PathVariable Long id, @RequestBody User user) {
+        return userService.update(id, user);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        userService.delete(id);
+    }
 }
