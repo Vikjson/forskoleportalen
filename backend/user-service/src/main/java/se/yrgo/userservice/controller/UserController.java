@@ -6,7 +6,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import se.yrgo.userservice.domain.User;
 import se.yrgo.userservice.dto.UserDto;
-import se.yrgo.userservice.error.UserNotFoundException;
 import se.yrgo.userservice.service.UserService;
 
 import java.util.List;

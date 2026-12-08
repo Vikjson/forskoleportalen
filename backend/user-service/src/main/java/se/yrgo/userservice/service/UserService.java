@@ -92,7 +92,7 @@ public class UserService {
     }
 
     private void validateUserBody(@NonNull User user) {
-        validateUserEmailFormat(user.getEmail());
+        validateUserEmail(user.getEmail());
         validateName(user.getFirstName());
         validateName(user.getLastName());
 
@@ -127,7 +127,7 @@ public class UserService {
         }
     }
 
-    private void validateUserEmailFormat(String email) {
+    private void validateUserEmail(String email) {
         if (email == null || email.isBlank()) {
             throw new IllegalArgumentException("Email is required.");
         }
@@ -135,6 +135,10 @@ public class UserService {
         String emailRegex = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
         if (!email.matches(emailRegex)) {
             throw new IllegalArgumentException("Invalid email format.");
+        }
+
+        if (userRepository.findByEmail(email).isPresent()) {
+            throw new EntityExistsException("Email already registered on an existing user.");
         }
     }
 }
