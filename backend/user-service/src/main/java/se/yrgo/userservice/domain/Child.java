@@ -47,4 +47,12 @@ public class Child {
     public SchoolGroup getEnrolledClass() {
         return enrolledClass;
     }
+
+    public LocalDate getDateOfBirth() {
+        return dateOfBirth;
+    }
+
+    public String getNotes() {
+        return notes;
+    }
 }

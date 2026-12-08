@@ -1,10 +1,16 @@
 package se.yrgo.userservice.dto;
 
+import se.yrgo.userservice.domain.Child;
 import se.yrgo.userservice.domain.User;
 
 public class DtoMapper {
     public static UserDto toDto(User user) {
         return new UserDto(user.getId(), user.getEmail(), user.getFirstName(), user.getLastName(), user.getPhone(),
                 user.getRole());
+    }
+
+    public static ChildDto toDto(Child child) {
+        return new ChildDto(child.getId(), child.getFirstName(), child.getLastName(), child.getDateOfBirth(),
+                child.getNotes(), child.getGuardians(), child.getEnrolledClass());
     }
 }
