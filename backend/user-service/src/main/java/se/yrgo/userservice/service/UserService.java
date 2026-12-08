@@ -9,7 +9,7 @@ import se.yrgo.userservice.domain.User;
 import se.yrgo.userservice.dto.DtoMapper;
 import se.yrgo.userservice.dto.UserDto;
 import se.yrgo.userservice.error.EntityExistsException;
-import se.yrgo.userservice.error.UserNotFoundException;
+import se.yrgo.userservice.error.EntityNotFoundException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -46,7 +46,7 @@ public class UserService {
 
         Optional<User> user = userRepository.findById(id);
         if (user.isEmpty()) {
-            throw new UserNotFoundException(String.format("User with ID %d not found.", id));
+            throw new EntityNotFoundException(String.format("User with ID %d not found.", id));
         }
 
         return DtoMapper.toDto(user.get());
@@ -59,7 +59,7 @@ public class UserService {
 
         Optional<User> user = userRepository.findByEmail(email);
         if (user.isEmpty()) {
-            throw new UserNotFoundException(String.format("User with email %s not found.", email));
+            throw new EntityNotFoundException(String.format("User with email %s not found.", email));
         }
 
         return DtoMapper.toDto(user.get());
@@ -67,7 +67,7 @@ public class UserService {
 
     public UserDto update(@NonNull Long id, @NonNull User user) {
         User existing = userRepository.findById(id).orElseThrow(() ->
-                new UserNotFoundException("User not found. Unable to update."));
+                new EntityNotFoundException("User not found. Unable to update."));
 
         validateUserBody(user);
 
@@ -156,7 +156,7 @@ public class UserService {
 
     public void delete(Long id) {
         User user = userRepository.findById(id).orElseThrow(() ->
-                new UserNotFoundException("Deletion failed: User does not exist."));
+                new EntityNotFoundException("Deletion failed: User does not exist."));
 
 //        childRepository.findByParentsId(id).forEach(c -> c.getParents().remove(user));
 //        classRepository.findByTeachersId(id).forEach(c -> c.getTeachers().remove(user));
