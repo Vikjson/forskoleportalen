@@ -81,6 +81,10 @@ public class UserService {
     private boolean checkUserExists(@NonNull User user) {
         Optional<User> found = userRepository.findByEmail(user.getEmail());
 
+        if (found.isEmpty()) {
+            return false;
+        }
+
         if (found.get().equals(user)) {
             return true;
         }
