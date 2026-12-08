@@ -30,9 +30,9 @@ public class UserController {
         return userService.findById(id);
     }
 
-//    @PostMapping
-//    public ResponseEntity<UserDto> createUser(@RequestBody @NonNull User user) {
-//        UserDto dto = userService.create(user);
-//        return ResponseEntity.status(HttpStatus.CREATED).body()
-//    }
+    @PostMapping
+    public ResponseEntity<UserDto> createUser(@RequestBody @NonNull User user) {
+        UserDto dto = userService.create(user);
+        return ResponseEntity.status(HttpStatus.CREATED).body(dto);
+    }
 }

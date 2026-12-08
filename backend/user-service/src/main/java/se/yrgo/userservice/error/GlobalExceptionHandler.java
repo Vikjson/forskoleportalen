@@ -38,7 +38,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return problem(
                 HttpStatus.BAD_REQUEST,
                 "Invalid request parameters",
-                "Verify your request parameters",
+                "Encountered error in request parameter(s): " + ex.getMessage(),
                 "ILLEGAL_ARG");
     }
 
