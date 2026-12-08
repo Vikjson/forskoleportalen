@@ -8,17 +8,17 @@ import java.util.Set;
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
+    private Long id;
     @Column(nullable = false, unique = true)
-    String email;
+    private String email;
     @Column(nullable = false)
-    String firstName;
+    private String firstName;
     @Column(nullable = false)
-    String lastName;
-    String phone;
+    private String lastName;
+    private String phone;
     //        String personalIdentityNumber,
     @Enumerated(EnumType.STRING)
-    Role role;
+    private Role role;
 
     @ManyToMany
     @JoinTable(
@@ -26,10 +26,10 @@ public class User {
             joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "child_id")
     )
-    Set<Child> children;
+    private Set<Child> children;
 
     @ManyToMany(mappedBy = "teachers")
-    Set<SchoolGroup> teacherForGroups;
+    private Set<SchoolGroup> teacherForGroups;
 
     public User() {
     }

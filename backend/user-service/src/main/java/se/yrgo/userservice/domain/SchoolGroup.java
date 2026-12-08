@@ -8,10 +8,10 @@ import java.util.Set;
 public class SchoolGroup {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
+    private Long id;
     @Column(nullable = false, unique = true)
-    String className;
-    String description;
+    private String className;
+    private String description;
 
     @ManyToMany
     @JoinTable(
@@ -19,10 +19,10 @@ public class SchoolGroup {
             joinColumns = @JoinColumn(name = "schoolgroup_id"),
             inverseJoinColumns = @JoinColumn(name = "user_id")
     )
-    Set<User> teachers;
+    private Set<User> teachers;
 
     @OneToMany(mappedBy = "enrolledClass")
-    Set<Child> childrenInClass;
+    private Set<Child> childrenInClass;
 
     public SchoolGroup() {
     }
