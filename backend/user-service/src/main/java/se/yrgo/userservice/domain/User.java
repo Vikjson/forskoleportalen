@@ -12,6 +12,8 @@ public class User {
     @Column(nullable = false, unique = true)
     String email;
     @Column(nullable = false)
+    private String passwordHash;
+    @Column(nullable = false)
     String firstName;
     @Column(nullable = false)
     String lastName;
@@ -48,6 +50,10 @@ public class User {
 
     public String getEmail() {
         return email;
+    }
+
+    public String getPasswordHash() {
+        return passwordHash;
     }
 
     public String getFirstName() {
