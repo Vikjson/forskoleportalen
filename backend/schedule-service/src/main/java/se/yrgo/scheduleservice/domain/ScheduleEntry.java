@@ -28,6 +28,9 @@ public class ScheduleEntry {
     @Column(length = 500)
     private String note;
 
+    public ScheduleEntry() {
+    }
+
     public ScheduleEntry(Long id, Schedule schedule, LocalDate entryDate, LocalTime dropOffTime, LocalTime pickUpTime, String note) {
         this.id = id;
         this.schedule = schedule;

@@ -40,4 +40,14 @@ public class ScheduleDTO {
     public record AbsenceRequest(@NotNull Long childId, @NotNull LocalDate fromDate, @NotNull LocalDate toDate,
                                  @NotNull Absence.AbsenceType type, String note) {
     }
+
+    public record ChildAttendanceDto(Long id, Long childId, LocalDate date,
+                                LocalDateTime checkedInAt, LocalDateTime checkedOutAt) {
+    }
+
+    public record TodayDto(Long childId, String childName, String className,
+                           LocalTime plannedDropOff, LocalTime plannedPickUp,
+                           LocalDateTime checkedInAt, LocalDateTime checkedOutAt,
+                           String absence) {
+    }
 }
