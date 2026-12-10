@@ -69,4 +69,12 @@ public class AuthService {
         HttpSession session = httpRequest.getSession(true);
         return session;
     }
+
+    public void logout(HttpServletRequest request) {
+        HttpSession session = request.getSession(false);
+        if (session != null) {
+            session.invalidate();
+        }
+        SecurityContextHolder.clearContext();
+    }
 }
