@@ -114,5 +114,9 @@ public class User {
         result = 31 * result + lastName.hashCode();
         return result;
     }
+
+    public String getFullName() {
+        return  firstName + " " + lastName;
+    }
 }
 
