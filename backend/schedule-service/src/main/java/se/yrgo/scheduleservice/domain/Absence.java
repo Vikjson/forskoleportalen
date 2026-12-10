@@ -1,6 +1,7 @@
 package se.yrgo.scheduleservice.domain;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -30,8 +31,29 @@ public class Absence {
     private String note;
     private LocalDateTime createdAt;
     private Long reportedBy;
+    private String reportedByName;
+
 
     public Absence() {
+    }
+
+    public Absence(Long id, @NotNull LocalDate fromDate, @NotNull LocalDate toDate, @NotNull AbsenceType type, String note) {
+        this.id = id;
+        this.fromDate = fromDate;
+        this.toDate = toDate;
+        this.type = type;
+        this.note = note;
+    }
+
+    public Absence(Long id, Long childId, LocalDate fromDate, LocalDate toDate, AbsenceType type, String note, LocalDateTime createdAt, Long reportedBy) {
+        this.id = id;
+        this.childId = childId;
+        this.fromDate = fromDate;
+        this.toDate = toDate;
+        this.type = type;
+        this.note = note;
+        this.createdAt = createdAt;
+        this.reportedBy = reportedBy;
     }
 
     public Long getId() {
@@ -96,5 +118,9 @@ public class Absence {
 
     public void setReportedBy(Long reportBy) {
         this.reportedBy = reportBy;
+    }
+
+    public String getReportedByName() {
+        return reportedByName;
     }
 }
