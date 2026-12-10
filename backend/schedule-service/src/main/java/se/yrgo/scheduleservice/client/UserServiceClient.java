@@ -10,6 +10,9 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.server.ResponseStatusException;
+import se.yrgo.scheduleservice.dto.ScheduleDTO.*;
+
+import java.util.List;
 
 @Component
 public class UserServiceClient {

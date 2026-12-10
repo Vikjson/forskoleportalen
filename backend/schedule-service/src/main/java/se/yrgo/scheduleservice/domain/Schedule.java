@@ -1,31 +1,54 @@
 package se.yrgo.scheduleservice.domain;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+//  uses uniqueConstranint to setting up a Schedule belongs to only one Child.
+@Table(
+        uniqueConstraints = @UniqueConstraint(
+                columnNames = {"child_id", "week_start_date"}
+        )
+)
 @Entity
 public class Schedule {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(name = "child_id", nullable = false)
     private Long childId;
 
-    @Column(nullable = false)
+    @Column(name = "week_start_date", nullable = false)
     private LocalDate weekStartDate;
-    private Long updateBy;
-    private LocalDateTime updateAt;
+    private Long updatedBy;
+    @UpdateTimestamp
+    private LocalDateTime updatedAt;
 
     @OneToMany(mappedBy = "schedule", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("entryDate ASC")
     private List<ScheduleEntry> scheduleEntries = new ArrayList<>();
 
     public Schedule() {
+    }
+
+    public Schedule(Long childId, LocalDate weekStart) {
+        this.childId = childId;
+        this.weekStartDate = weekStart;
+    }
+
+    public void addEntry(ScheduleEntry entry) {
+        scheduleEntries.add(entry);
+        entry.setSchedule(this);
+    }
+
+    public void removeEntry(ScheduleEntry entry) {
+        scheduleEntries.remove(entry);
+        entry.setSchedule(null);
     }
 
     public Long getId() {
@@ -52,20 +75,20 @@ public class Schedule {
         this.weekStartDate = weekStart;
     }
 
-    public Long getUpdateBy() {
-        return updateBy;
+    public Long getUpdatedBy() {
+        return updatedBy;
     }
 
-    public void setUpdateBy(Long updateBy) {
-        this.updateBy = updateBy;
+    public void setUpdatedBy(Long updateBy) {
+        this.updatedBy = updateBy;
     }
 
-    public LocalDateTime getUpdateAt() {
-        return updateAt;
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
     }
 
-    public void setUpdateAt(LocalDateTime updateAt) {
-        this.updateAt = updateAt;
+    public void setUpdatedAt(LocalDateTime updateAt) {
+        this.updatedAt = updateAt;
     }
 
     public List<ScheduleEntry> getScheduleEntries() {

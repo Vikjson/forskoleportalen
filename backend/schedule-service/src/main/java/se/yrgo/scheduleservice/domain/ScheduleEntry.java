@@ -1,6 +1,7 @@
 package se.yrgo.scheduleservice.domain;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -24,6 +25,29 @@ public class ScheduleEntry {
     @Column(nullable = false)
     private LocalTime pickUpTime;
 
+    @Column(length = 500)
+    private String note;
+
+    public ScheduleEntry(Long id, Schedule schedule, LocalDate entryDate, LocalTime dropOffTime, LocalTime pickUpTime, String note) {
+        this.id = id;
+        this.schedule = schedule;
+        this.entryDate = entryDate;
+        this.dropOffTime = dropOffTime;
+        this.pickUpTime = pickUpTime;
+        this.note = note;
+    }
+
+    public ScheduleEntry(
+            LocalDate entryDate,
+            LocalTime dropOffTime,
+            LocalTime pickUpTime,
+            String note
+    ) {
+        this.entryDate = entryDate;
+        this.dropOffTime = dropOffTime;
+        this.pickUpTime = pickUpTime;
+        this.note = note;
+    }
 
     public Schedule getSchedule() {
         return schedule;
@@ -63,5 +87,13 @@ public class ScheduleEntry {
 
     public void setPickUpTime(LocalTime pickUpTime) {
         this.pickUpTime = pickUpTime;
+    }
+
+    public String getNote() {
+        return note;
+    }
+
+    public void setNote(String note) {
+        this.note = note;
     }
 }
