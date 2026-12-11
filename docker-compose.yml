@@ -65,7 +65,7 @@ services:
       - schedule-data:/var/lib/mysql
     healthcheck: *mysql-health
 
-  schedule-serive:
+  schedule-service:
       build: ./backend/schedule-service
       environment:
         <<: *service-env
