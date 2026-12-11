@@ -1,7 +1,6 @@
 package se.yrgo.scheduleservice.domain;
 
 import jakarta.persistence.*;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 

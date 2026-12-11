@@ -1,9 +1,39 @@
 package se.yrgo.scheduleservice.controller;
 
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.Valid;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+import se.yrgo.scheduleservice.dto.ScheduleDTO.*;
+import se.yrgo.scheduleservice.service.ScheduleService;
+
+import java.time.LocalDate;
+
 
 @RestController
 @RequestMapping("/api/schedules")
 public class ScheduleController {
+
+    private final ScheduleService scheduleService;
+
+    public ScheduleController(ScheduleService scheduleService) {
+        this.scheduleService = scheduleService;
+    }
+
+    @GetMapping("/child/{childId}")
+    public ScheduleDto get(@PathVariable Long childId,
+                           @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dayOfWeek) {
+        return scheduleService.getWeek(childId, dayOfWeek == null ? LocalDate.now() : dayOfWeek);
+    }
+
+    @PutMapping("/child/{childId}")
+    public ScheduleDto save(@PathVariable Long childId, @Valid @RequestBody SaveScheduleRequest req) {
+        return scheduleService.saveWeek(childId, req);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        scheduleService.delete(id);
+    }
 }
