@@ -1,17 +1,18 @@
 package se.yrgo.scheduleservice.service;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import se.yrgo.scheduleservice.client.UserServiceClient;
 import se.yrgo.scheduleservice.data.AbsenceRepository;
 import se.yrgo.scheduleservice.domain.Absence;
-import se.yrgo.scheduleservice.dto.ScheduleDTO;
 import se.yrgo.scheduleservice.dto.ScheduleDTO.*;
 
 import java.time.LocalDate;
 import java.util.List;
 
+@Service
 public class AbsenceService {
 
     private final AbsenceRepository absenceRepository;
@@ -23,7 +24,7 @@ public class AbsenceService {
     }
 
     @Transactional(readOnly = true)
-    public List<AbsenceDto> AbsencesForChild(Long childId, LocalDate startDate, LocalDate dayOfWeek) {
+    public List<AbsenceDto> absencesForChild(Long childId, LocalDate dayOfWeek) {
         userServiceClient.getChild(childId);
         List<Absence> list = dayOfWeek == null
                 ? absenceRepository.findByChildIdAndToDateGreaterThanEqualOrderByFromDate(childId, LocalDate.now())
@@ -57,6 +58,28 @@ public class AbsenceService {
                 orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Absence not found"));
         userServiceClient.getChild(absence.getChildId());
         absenceRepository.delete(absence);
+    }
+
+    public AbsenceDto update(Long id, AbsenceRequest req) {
+        Absence absence = absenceRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Absence not found"));
+
+        userServiceClient.getChild(req.childId());
+
+        if (req.toDate().isBefore(req.fromDate())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "To date can not be before from date"
+            );
+        }
+
+        absence.setFromDate(req.fromDate());
+        absence.setToDate(req.toDate());
+        absence.setType(req.type());
+        absence.setNote(req.note());
+
+        return toDto(absenceRepository.save(absence));
     }
 
     static AbsenceDto toDto(Absence a) {
