@@ -8,6 +8,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
  */
 public final class CurrentUser {
     public static final String NAME_ATTRIBUTE = "userFullName";
+    public static final String ID_ATTRIBUTE = "userId";
 
     private CurrentUser() {
     }

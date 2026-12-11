@@ -47,6 +47,7 @@ public class AuthService {
 
         HttpSession session = getCleanHttpSession(httpRequest);
         session.setAttribute(CurrentUser.NAME_ATTRIBUTE, user.getFullName()); //For other services convenience, TODO: remove if not used
+        session.setAttribute(CurrentUser.ID_ATTRIBUTE, user.getId()); //For other services convenience, TODO: remove if not used
 
         SecurityContext context = SecurityContextHolder.createEmptyContext();
         context.setAuthentication(authentication);
