@@ -1,12 +1,19 @@
 package se.yrgo.userservice.service;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import org.jspecify.annotations.NonNull;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 import se.yrgo.userservice.data.UserRepository;
 import se.yrgo.userservice.domain.Role;
 import se.yrgo.userservice.domain.User;
 import se.yrgo.userservice.dto.DtoMapper;
+import se.yrgo.userservice.dto.UpdateUserRequest;
 import se.yrgo.userservice.dto.UserDto;
 import se.yrgo.userservice.error.EntityExistsException;
 import se.yrgo.userservice.error.EntityNotFoundException;
@@ -21,13 +28,15 @@ import java.util.regex.Pattern;
 @Transactional
 public class UserService {
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public List<UserDto> findAll(String roleName) {
-        List<User> users = new ArrayList<>();
+        List<User> users;
         if (roleName == null || roleName.isBlank()) {
             users = userRepository.findAll();
         } else {
@@ -65,21 +74,45 @@ public class UserService {
         return DtoMapper.toDto(user.get());
     }
 
-    public UserDto update(@NonNull Long id, @NonNull User user) {
-        User existing = userRepository.findById(id).orElseThrow(() ->
-                new EntityNotFoundException("User not found. Unable to update."));
+    public UserDto update(@NonNull Long id, @NonNull UpdateUserRequest request, @NotBlank @Email String callerEmail) {
+        User caller = userRepository.findByEmail(callerEmail.toLowerCase())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
 
-        validateUserBody(user);
+        boolean isAdmin = caller.getRole() == Role.ADMIN;
+        boolean isSelf = caller.getId().equals(id);
 
-        existing.setEmail(user.getEmail());
-        existing.setFirstName(user.getFirstName());
-        existing.setLastName(user.getLastName());
-        existing.setPhone(user.getPhone());
-        existing.setRole(user.getRole());
+        if (!isAdmin && !isSelf) {
+            throw new AccessDeniedException("Users are only allowed to update their own profile.");
+        }
+
+        User existing = userRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("User not found. Unable to update."));
+
+        if (request.firstName() != null) {
+            validateName(request.firstName());
+            existing.setFirstName(request.firstName());
+        }
+
+        if (request.lastName() != null) {
+            validateName(request.lastName());
+            existing.setLastName(request.lastName());
+        }
+
+        if (request.phone() != null) {
+            validatePhone(request.phone());
+            existing.setPhone(request.phone());
+        }
+
+        if (request.password() != null) {
+            //In a real application, change of password would be done in a more secure way.
+            validatePassword(request.password());
+            existing.setPasswordHash(passwordEncoder.encode(request.password()));
+        }
 
         var created = userRepository.save(existing);
         return DtoMapper.toDto(created);
     }
+
 
     public UserDto create(@NonNull User user) {
         if (user.getId() != null) {
@@ -151,6 +184,16 @@ public class UserService {
         String emailRegex = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
         if (!email.matches(emailRegex)) {
             throw new IllegalArgumentException("Invalid email format.");
+        }
+    }
+
+    private void validatePassword(String password) {
+        if (password == null || password.isBlank()) {
+            throw new IllegalArgumentException("Password must not be blank.");
+        }
+
+        if (password.length() < 6) {
+            throw new IllegalArgumentException("Password has to be at least 6 characters.");
         }
     }
 
