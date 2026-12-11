@@ -100,6 +100,10 @@ public class User {
         this.role = role;
     }
 
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
+
     @Override
     public final boolean equals(Object o) {
         if (!(o instanceof User user)) return false;

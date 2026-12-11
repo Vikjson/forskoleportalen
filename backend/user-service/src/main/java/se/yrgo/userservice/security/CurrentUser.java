@@ -13,6 +13,10 @@ public final class CurrentUser {
     private CurrentUser() {
     }
 
+    public static String email() {
+        return auth().getName();
+    }
+
     public static boolean hasRole(String role) {
         return auth().getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_" + role));
     }
