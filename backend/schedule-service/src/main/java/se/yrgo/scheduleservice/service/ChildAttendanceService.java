@@ -90,6 +90,26 @@ public class ChildAttendanceService {
         return toDto(ca);
     }
 
+    public ChildAttendanceDto update(Long id, ChildAttendanceUpdateRequest req) {
+        ChildAttendance attendance = attendanceRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Attendance not found"));
+
+        attendance.setAttendanceDate(req.attendanceDate());
+        attendance.setCheckedInAt(req.checkedInAt());
+        attendance.setCheckedOutAt(req.checkedOutAt());
+
+        return toDto(attendanceRepository.save(attendance));
+    }
+
+    public void delete(Long id) {
+        ChildAttendance attendance = attendanceRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Attendance not found"));
+
+        attendanceRepository.delete(attendance);
+    }
+
     private static ChildAttendanceDto toDto(ChildAttendance a) {
         return new ChildAttendanceDto(a.getId(), a.getChildId(), a.getAttendanceDate(), a.getCheckedInAt(), a.getCheckedOutAt());
     }
