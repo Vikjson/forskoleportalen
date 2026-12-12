@@ -1,6 +1,7 @@
 package se.yrgo.userservice.dto;
 
 import se.yrgo.userservice.domain.Child;
+import se.yrgo.userservice.domain.SchoolGroup;
 import se.yrgo.userservice.domain.User;
 
 public class DtoMapper {
@@ -14,5 +15,10 @@ public class DtoMapper {
                 child.getEnrolledClass().getId(), child.getEnrolledClass().getClassName(),
                 child.getGuardians().stream().map(User::getId).toList(),
                 child.getEnrolledClass().getTeachers().stream().map(User::getId).toList());
+    }
+
+    public static SchoolGroupDto toDto(SchoolGroup schoolGroup) {
+        return new SchoolGroupDto(schoolGroup.getId(), schoolGroup.getClassName(), schoolGroup.getDescription(),
+                schoolGroup.getTeachers());
     }
 }

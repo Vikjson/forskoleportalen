@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -19,7 +20,7 @@ public class Child {
     private String notes;
     @JsonIgnore
     @ManyToMany(mappedBy = "children")
-    private Set<User> guardians;
+    private Set<User> guardians = new HashSet<>();
 
     @ManyToOne
     @JoinColumn(name = "class_id", nullable = false)
@@ -54,5 +55,25 @@ public class Child {
 
     public String getNotes() {
         return notes;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public void setDateOfBirth(LocalDate dateOfBirth) {
+        this.dateOfBirth = dateOfBirth;
+    }
+
+    public void setNotes(String notes) {
+        this.notes = notes;
+    }
+
+    public void setEnrolledClass(SchoolGroup enrolledClass) {
+        this.enrolledClass = enrolledClass;
     }
 }
