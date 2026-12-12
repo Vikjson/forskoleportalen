@@ -169,7 +169,7 @@ public class ChildService {
             for (Long parentId : parentIds) {
                 User parent = userService.getUser(parentId);
 
-                if (parent.getRole().equals(Role.PARENT)) {
+                if (parent.getRole() != Role.PARENT) {
                     throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                             parent.getFullName() + " is not registered as a guardian/parent.");
                 }
