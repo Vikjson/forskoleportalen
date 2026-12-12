@@ -2,6 +2,7 @@ package se.yrgo.userservice.domain;
 
 import jakarta.persistence.*;
 
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -28,16 +29,17 @@ public class User {
             joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "child_id")
     )
-    private Set<Child> children;
+    private Set<Child> children = new HashSet<>();
 
     @ManyToMany(mappedBy = "teachers")
-    private Set<SchoolGroup> teacherForGroups;
+    private Set<SchoolGroup> teacherForGroups = new HashSet<>();
 
     public User() {
     }
 
-    public User(String email, String firstName, String lastName, String phone, Role role) {
+    public User(String email, String passwordHash, String firstName, String lastName, String phone, Role role) {
         this.email = email;
+        this.passwordHash = passwordHash;
         this.firstName = firstName;
         this.lastName = lastName;
         this.phone = phone;

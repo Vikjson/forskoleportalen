@@ -1,5 +1,6 @@
 package se.yrgo.userservice.service;
 
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import org.jspecify.annotations.NonNull;
@@ -12,13 +13,10 @@ import org.springframework.web.server.ResponseStatusException;
 import se.yrgo.userservice.data.UserRepository;
 import se.yrgo.userservice.domain.Role;
 import se.yrgo.userservice.domain.User;
-import se.yrgo.userservice.dto.DtoMapper;
-import se.yrgo.userservice.dto.UpdateUserRequest;
-import se.yrgo.userservice.dto.UserDto;
+import se.yrgo.userservice.dto.*;
 import se.yrgo.userservice.error.EntityExistsException;
 import se.yrgo.userservice.error.EntityNotFoundException;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.regex.Matcher;
@@ -114,23 +112,23 @@ public class UserService {
     }
 
 
-    public UserDto create(@NonNull User user) {
-        if (user.getId() != null) {
-            throw new IllegalArgumentException("The ID parameter must be null.");
-        }
+    public UserDto create(@NonNull UserCreateRequest request) {
+        validateUserRequestBody(request);
 
-        validateUserBody(user);
-
-        if (checkUserExists(user)) {
+        if (checkUserExists(request.email())) {
             throw new EntityExistsException("User already exists.");
         }
 
-        User created = userRepository.save(user);
+        User created = userRepository.save(new User(
+                request.email(), passwordEncoder.encode(request.password()),
+                request.firstName(), request.lastName(), request.phone(), request.role()
+        ));
+
         return DtoMapper.toDto(created);
     }
 
-    private boolean checkUserExists(@NonNull User user) {
-        Optional<User> found = userRepository.findByEmail(user.getEmail());
+    private boolean checkUserExists(@NonNull String email) {
+        Optional<User> found = userRepository.findByEmail(email);
 
         if (found.isEmpty()) {
             return false;
@@ -140,13 +138,14 @@ public class UserService {
     }
 
 
-    private void validateUserBody(@NonNull User user) {
-        validateUserEmail(user.getEmail());
-        validateName(user.getFirstName());
-        validateName(user.getLastName());
+    private void validateUserRequestBody(@NonNull UserCreateRequest request) {
+        validateUserEmail(request.email());
+        validateName(request.firstName());
+        validateName(request.lastName());
+        validatePassword(request.password());
 
-        if (user.getPhone() != null) {
-            validatePhone(user.getPhone());
+        if (request.phone() != null) {
+            validatePhone(request.phone());
         }
     }
 
@@ -205,5 +204,26 @@ public class UserService {
 //        classRepository.findByTeachersId(id).forEach(c -> c.getTeachers().remove(user));
 
         userRepository.delete(user);
+    }
+
+    public User getUser(Long id) {
+        return userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found."));
+    }
+
+    public User createGuardian(@Valid NewGuardian newGuardian) {
+        User user = new User(
+                newGuardian.email(),
+                passwordEncoder.encode(newGuardian.password()),
+                newGuardian.firstName(),
+                newGuardian.lastName(),
+                newGuardian.phone(),
+                Role.PARENT);
+
+        if (checkUserExists(user.getEmail())) {
+            throw new IllegalArgumentException("Guardian is already registered.");
+        }
+
+        return userRepository.save(user);
     }
 }
