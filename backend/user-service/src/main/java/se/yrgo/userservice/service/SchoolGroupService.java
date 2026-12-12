@@ -9,7 +9,9 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import se.yrgo.userservice.data.ChildRepository;
 import se.yrgo.userservice.data.SchoolGroupRepository;
+import se.yrgo.userservice.domain.Role;
 import se.yrgo.userservice.domain.SchoolGroup;
+import se.yrgo.userservice.domain.User;
 import se.yrgo.userservice.dto.DtoMapper;
 import se.yrgo.userservice.dto.child.ChildDto;
 import se.yrgo.userservice.dto.schoolgroup.CreateSchoolGroupRequest;
@@ -23,10 +25,12 @@ import java.util.List;
 public class SchoolGroupService {
     private final SchoolGroupRepository schoolGroupRepository;
     private final ChildRepository childRepository;
+    private final UserService userService;
 
-    public SchoolGroupService(SchoolGroupRepository schoolGroupRepository, ChildRepository childRepository) {
+    public SchoolGroupService(SchoolGroupRepository schoolGroupRepository, ChildRepository childRepository, UserService userService) {
         this.schoolGroupRepository = schoolGroupRepository;
         this.childRepository = childRepository;
+        this.userService = userService;
     }
 
     public SchoolGroupDto findById(@NotNull Long id) {
@@ -67,8 +71,7 @@ public class SchoolGroupService {
     }
 
     public SchoolGroupDto update(Long id, UpdateSchoolGroupRequest request) {
-        SchoolGroup existing = schoolGroupRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        SchoolGroup existing = getSchoolGroup(id);
 
         if (request.name() != null && !request.name().isBlank()) {
             existing.setClassName(request.name());
@@ -82,10 +85,35 @@ public class SchoolGroupService {
     }
 
     public void delete(Long id) {
-        SchoolGroup existingGroup = schoolGroupRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        SchoolGroup existingGroup = getSchoolGroup(id);
 
         childRepository.findByEnrolledClass_Id_OrderByFirstName(id).forEach(child -> child.setEnrolledClass(null));
         schoolGroupRepository.delete(existingGroup);
     }
+
+    public SchoolGroupDto addTeacherToGroup(Long id, Long teacherId) {
+        SchoolGroup existingGroup = getSchoolGroup(id);
+
+        User teacher = userService.getUser(teacherId);
+        if (teacher.getRole() != Role.TEACHER) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "This user is not registered as a teacher.");
+        }
+
+        existingGroup.getTeachers().add(teacher);
+        return DtoMapper.toDto(schoolGroupRepository.save(existingGroup));
+    }
+
+    public SchoolGroupDto removeTeacherFromGroup(Long id, Long teacherId) {
+        SchoolGroup existingGroup = getSchoolGroup(id);
+
+        existingGroup.getTeachers().removeIf(t -> t.getId().equals(teacherId));
+        return DtoMapper.toDto(schoolGroupRepository.save(existingGroup));
+    }
+
+    private SchoolGroup getSchoolGroup(Long id) {
+        return schoolGroupRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+    }
+
+
 }

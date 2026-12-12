@@ -56,5 +56,17 @@ public class SchoolGroupController {
     public void delete(@PathVariable Long id) {
         schoolGroupService.delete(id);
     }
+
+    @PostMapping("/{id}/teachers/{teacherId}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public SchoolGroupDto addTeacherToGroup(@PathVariable Long id, @PathVariable Long teacherId) {
+        return schoolGroupService.addTeacherToGroup(id, teacherId);
+    }
+
+    @DeleteMapping("/{id}/teachers/{teacherId}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public SchoolGroupDto removeTeacherFromGroup(@PathVariable Long id, @PathVariable Long teacherId) {
+        return schoolGroupService.removeTeacherFromGroup(id, teacherId);
+    }
 }
 
