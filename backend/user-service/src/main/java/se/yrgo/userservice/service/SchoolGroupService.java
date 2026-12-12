@@ -80,4 +80,12 @@ public class SchoolGroupService {
 
         return DtoMapper.toDto(schoolGroupRepository.save(existing));
     }
+
+    public void delete(Long id) {
+        SchoolGroup existingGroup = schoolGroupRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        childRepository.findByEnrolledClass_Id_OrderByFirstName(id).forEach(child -> child.setEnrolledClass(null));
+        schoolGroupRepository.delete(existingGroup);
+    }
 }

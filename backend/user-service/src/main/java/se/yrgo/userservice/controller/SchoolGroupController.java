@@ -49,5 +49,12 @@ public class SchoolGroupController {
     public SchoolGroupDto update(@PathVariable Long id, @RequestBody UpdateSchoolGroupRequest request) {
         return schoolGroupService.update(id, request);
     }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasRole('ADMIN')")
+    public void delete(@PathVariable Long id) {
+        schoolGroupService.delete(id);
+    }
 }
 
