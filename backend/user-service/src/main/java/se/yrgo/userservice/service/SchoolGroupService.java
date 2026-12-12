@@ -1,5 +1,7 @@
 package se.yrgo.userservice.service;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -7,8 +9,10 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import se.yrgo.userservice.data.ChildRepository;
 import se.yrgo.userservice.data.SchoolGroupRepository;
+import se.yrgo.userservice.domain.SchoolGroup;
 import se.yrgo.userservice.dto.DtoMapper;
 import se.yrgo.userservice.dto.child.ChildDto;
+import se.yrgo.userservice.dto.schoolgroup.CreateSchoolGroupRequest;
 import se.yrgo.userservice.dto.schoolgroup.SchoolGroupDto;
 
 import java.util.List;
@@ -44,5 +48,20 @@ public class SchoolGroupService {
         return childRepository.findByEnrolledClass_Id_OrderByFirstName(id).stream()
                 .map(DtoMapper::toDto)
                 .toList();
+    }
+
+    public SchoolGroupDto create(@Valid CreateSchoolGroupRequest request) {
+        if (isExisting(request.name())) {
+            throw new IllegalArgumentException("A group with that name already exists.");
+        }
+
+        return DtoMapper.toDto(schoolGroupRepository.save(new SchoolGroup(
+                request.name(),
+                request.description()
+        )));
+    }
+
+    private boolean isExisting(@NotBlank String name) {
+        return !schoolGroupRepository.findByClassName(name).isEmpty();
     }
 }

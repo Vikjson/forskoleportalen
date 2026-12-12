@@ -7,4 +7,6 @@ import java.util.List;
 
 public interface SchoolGroupRepository extends JpaRepository<SchoolGroup, Long> {
     List<SchoolGroup> findAllByOrderByClassNameAsc();
+
+    List<SchoolGroup> findByClassName(String className);
 }
