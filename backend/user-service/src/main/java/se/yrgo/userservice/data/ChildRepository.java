@@ -19,4 +19,5 @@ public interface ChildRepository extends JpaRepository<Child, Long> {
 //    List<Child> findChildByTeacherId(@Param("teacherId") Long teacherId);
 
     List<Child> findDistinctByEnrolledClass_Teachers_Id(Long teacherId);
+    List<Child> findByEnrolledClass_Id_OrderByFirstName(Long classId);
 }

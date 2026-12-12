@@ -3,17 +3,25 @@ package se.yrgo.userservice.service;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+import se.yrgo.userservice.data.ChildRepository;
 import se.yrgo.userservice.data.SchoolGroupRepository;
 import se.yrgo.userservice.dto.DtoMapper;
+import se.yrgo.userservice.dto.child.ChildDto;
 import se.yrgo.userservice.dto.schoolgroup.SchoolGroupDto;
 
+import java.util.List;
+
 @Service
+@Transactional
 public class SchoolGroupService {
     private final SchoolGroupRepository schoolGroupRepository;
+    private final ChildRepository childRepository;
 
-    public SchoolGroupService(SchoolGroupRepository schoolGroupRepository) {
+    public SchoolGroupService(SchoolGroupRepository schoolGroupRepository, ChildRepository childRepository) {
         this.schoolGroupRepository = schoolGroupRepository;
+        this.childRepository = childRepository;
     }
 
     public SchoolGroupDto findById(@NotNull Long id) {
@@ -27,4 +35,14 @@ public class SchoolGroupService {
         return DtoMapper.toDto(group);
     }
 
+    public List<SchoolGroupDto> findAll() {
+        return schoolGroupRepository.findAllByOrderByClassNameAsc().stream()
+                .map(DtoMapper::toDto).toList();
+    }
+
+    public List<ChildDto> findChildrenInGroup(Long id) {
+        return childRepository.findByEnrolledClass_Id_OrderByFirstName(id).stream()
+                .map(DtoMapper::toDto)
+                .toList();
+    }
 }
