@@ -64,6 +64,17 @@ public class ChildAttendanceService {
         }).toList();
     }
 
+    @Transactional(readOnly = true)
+    public List<ChildAttendanceDto> history(Long childId) {
+        userServiceClient.getChild(childId);
+
+        return attendanceRepository
+                .findTop30ByChildIdOrderByAttendanceDateDesc(childId)
+                .stream()
+                .map(ChildAttendanceService::toDto)
+                .toList();
+    }
+
     public ChildAttendanceDto checkIn(Long childId) {
         ChildDto child = userServiceClient.getChild(childId);
         LocalDate today = LocalDate.now();

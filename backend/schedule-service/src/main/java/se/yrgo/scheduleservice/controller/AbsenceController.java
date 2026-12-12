@@ -1,11 +1,10 @@
 package se.yrgo.scheduleservice.controller;
 
 import jakarta.validation.Valid;
-import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import se.yrgo.scheduleservice.data.AbsenceRepository;
-import se.yrgo.scheduleservice.dto.ScheduleDTO;
 import se.yrgo.scheduleservice.dto.ScheduleDTO.*;
 import se.yrgo.scheduleservice.service.AbsenceService;
 
@@ -17,14 +16,13 @@ import java.util.List;
 public class AbsenceController {
 
     private final AbsenceService absenceService;
-    private final AbsenceRepository absenceRepository;
 
     public AbsenceController(AbsenceService absenceService, AbsenceRepository absenceRepository) {
         this.absenceService = absenceService;
-        this.absenceRepository = absenceRepository;
     }
 
     @GetMapping("/child/{childId}")
+    @PreAuthorize("hasAnyRole('PARENT', 'TEACHER')")
     public List<AbsenceDto> getAbsencesForChild(@PathVariable Long childId,
                                                 @RequestParam(required = false) LocalDate dayOfWeek) {
         return absenceService.absencesForChild(childId, dayOfWeek);
@@ -32,17 +30,19 @@ public class AbsenceController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasRole('PARENT')")
     public AbsenceDto report(@Valid @RequestBody AbsenceRequest absenceRequest) {
         return absenceService.report(absenceRequest);
     }
 
     @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasAnyRole('PARENT', 'TEACHER')")    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         absenceService.delete(id);
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('PARENT', 'TEACHER')")
     public AbsenceDto update(@PathVariable Long id,
                              @Valid @RequestBody AbsenceRequest absenceRequest) {
         return absenceService.update(id, absenceRequest);

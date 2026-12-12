@@ -15,6 +15,7 @@ public interface AttendanceRepository extends JpaRepository<ChildAttendance, Lon
 
     Optional<ChildAttendance> findByChildIdAndDate(Long childId, LocalDate attendanceDate);
 
+    List<ChildAttendance> findTop30ByChildIdOrderByAttendanceDateDesc(Long childId);
 
     @Query("select a from ChildAttendance a where a.childId in :childIds and a.attendanceDate = :entryDate")
     List<ChildAttendance> findForChildrenOnDate(@Param("childIds") Collection<Long> childIds,

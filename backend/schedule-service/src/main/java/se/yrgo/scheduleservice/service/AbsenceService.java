@@ -8,6 +8,7 @@ import se.yrgo.scheduleservice.client.UserServiceClient;
 import se.yrgo.scheduleservice.data.AbsenceRepository;
 import se.yrgo.scheduleservice.domain.Absence;
 import se.yrgo.scheduleservice.dto.ScheduleDTO.*;
+import se.yrgo.scheduleservice.security.ChildAccessService;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -17,15 +18,17 @@ public class AbsenceService {
 
     private final AbsenceRepository absenceRepository;
     private final UserServiceClient userServiceClient;
+    private final ChildAccessService childAccessService;
 
-    public AbsenceService(AbsenceRepository absenceRepository, UserServiceClient userServiceClient) {
+    public AbsenceService(AbsenceRepository absenceRepository, UserServiceClient userServiceClient, ChildAccessService childAccessService) {
         this.absenceRepository = absenceRepository;
         this.userServiceClient = userServiceClient;
+        this.childAccessService = childAccessService;
     }
 
     @Transactional(readOnly = true)
     public List<AbsenceDto> absencesForChild(Long childId, LocalDate dayOfWeek) {
-        userServiceClient.getChild(childId);
+        childAccessService.checkChildAccess(childId);
         List<Absence> list = dayOfWeek == null
                 ? absenceRepository.findByChildIdAndToDateGreaterThanEqualOrderByFromDate(childId, LocalDate.now())
                 : absenceRepository.findOverlapping(childId, ScheduleService.monday(dayOfWeek), ScheduleService.monday(dayOfWeek).plusDays(6));
@@ -33,7 +36,7 @@ public class AbsenceService {
     }
 
     public AbsenceDto report(AbsenceRequest req) {
-        ChildDto child = userServiceClient.getChild(req.childId());
+        ChildDto child = childAccessService.checkChildAccess(req.childId());
 
         if (req.toDate().isBefore(req.fromDate())) {
             throw new ResponseStatusException(
@@ -56,7 +59,7 @@ public class AbsenceService {
     public void delete(Long id) {
         Absence absence = absenceRepository.findById(id).
                 orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Absence not found"));
-        userServiceClient.getChild(absence.getChildId());
+        childAccessService.checkChildAccess(absence.getChildId());
         absenceRepository.delete(absence);
     }
 
@@ -65,12 +68,19 @@ public class AbsenceService {
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Absence not found"));
 
-        userServiceClient.getChild(req.childId());
+        childAccessService.checkChildAccess(absence.getChildId());
+
+        if (!absence.getChildId().equals(req.childId())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Cannot change the child of an absence"
+            );
+        }
 
         if (req.toDate().isBefore(req.fromDate())) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "To date can not be before from date"
+                    "To date cannot be before from date"
             );
         }
 

@@ -4,11 +4,11 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
-import se.yrgo.scheduleservice.client.UserServiceClient;
 import se.yrgo.scheduleservice.data.ScheduleRepository;
 import se.yrgo.scheduleservice.domain.Schedule;
 import se.yrgo.scheduleservice.domain.ScheduleEntry;
 import se.yrgo.scheduleservice.dto.ScheduleDTO.*;
+import se.yrgo.scheduleservice.security.ChildAccessService;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -22,16 +22,17 @@ import java.util.Set;
 public class ScheduleService {
 
     private final ScheduleRepository scheduleRepository;
-    private final UserServiceClient userServiceClient;
+    private final ChildAccessService childAccessService;
 
-    public ScheduleService(ScheduleRepository scheduleRepository, UserServiceClient userServiceClient) {
+    public ScheduleService(ScheduleRepository scheduleRepository,
+                           ChildAccessService childAccessService) {
         this.scheduleRepository = scheduleRepository;
-        this.userServiceClient = userServiceClient;
+        this.childAccessService = childAccessService;
     }
 
     @Transactional(readOnly = true)
     public ScheduleDto getWeek(Long childId, LocalDate anyDayInWeek) {
-        userServiceClient.getChild(childId);
+        childAccessService.checkChildAccess(childId);
         LocalDate weekStart = monday(anyDayInWeek);
         return scheduleRepository.findByChildIdAndWeekStartDate(childId, weekStart)
                 .map(ScheduleService::toDto)
@@ -39,7 +40,7 @@ public class ScheduleService {
     }
 
     public ScheduleDto saveWeek(Long childId, SaveScheduleRequest request) {
-        ChildDto child = userServiceClient.getChild(childId);
+        ChildDto child = childAccessService.checkChildAccess(childId);
         LocalDate weekStart = request.weekStart();
         validate(weekStart, request.entries());
 
@@ -67,7 +68,7 @@ public class ScheduleService {
     public void delete(Long scheduleId) {
         Schedule schedule = scheduleRepository.findById(scheduleId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
-        userServiceClient.getChild(schedule.getChildId());
+        childAccessService.checkChildAccess(schedule.getChildId());
         scheduleRepository.delete(schedule);
     }
 
