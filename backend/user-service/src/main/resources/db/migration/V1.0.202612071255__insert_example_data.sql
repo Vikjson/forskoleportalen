@@ -22,16 +22,15 @@ INSERT INTO `school_group` (`id`, `class_name`, `description`)
 VALUES (1, 'Blåklinten', 'Åldrar 1 till 3'),
        (2, 'Solrosen', 'Åldrar 3 till 5');
 
-INSERT INTO `child` (`id`, `class_id`, `first_name`, `last_name`)
-VALUES (1, 1, 'Stina', 'Lamm'),
-       (2, 1, 'William', 'Hult'),
-       (3, 2, 'Kent', 'Lamm'),
-       (4, 1,    'Yusuf', 'Hassan'),
-       (5, 1,    'Leila', 'Hassan'),
-       (6, 2,    'Alva',  'Lindberg'),
-       (7, 1,    'Nils',  'Öberg'),
-       (8, 1, 'Maja',  'Öberg');
-
+INSERT INTO `child` (`id`, `class_id`, `first_name`, `last_name`, `date_of_birth`)
+VALUES (1, 1, 'Stina',  'Lamm',     '2022-04-15'),
+       (2, 1, 'William','Hult',     '2024-09-03'),
+       (3, 2, 'Kent',   'Lamm',     '2021-01-20'),
+       (4, 1, 'Yusuf',  'Hassan',   '2025-03-11'),
+       (5, 1, 'Leila',  'Hassan',   '2023-07-29'),
+       (6, 2, 'Alva',   'Lindberg', '2020-12-20'),
+       (7, 1, 'Nils',   'Öberg',    '2022-12-01'),
+       (8, 1, 'Maja',   'Öberg',    '2025-11-30');
 INSERT INTO parents_children (child_id, user_id)
 VALUES (1, 5),
        (1, 6),

@@ -1,9 +1,11 @@
 create table child
 (
-    id         bigint       not null auto_increment,
-    class_id   bigint       not null,
-    first_name varchar(255) not null,
-    last_name  varchar(255) not null,
+    id          bigint       not null auto_increment,
+    class_id    bigint       not null,
+    first_name  varchar(255) not null,
+    last_name   varchar(255) not null,
+    date_of_birth date,
+    notes varchar(600),
     primary key (id)
 ) engine = InnoDB;
 

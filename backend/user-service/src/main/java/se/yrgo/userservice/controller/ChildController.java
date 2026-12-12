@@ -18,7 +18,7 @@ public class ChildController {
     }
 
     @GetMapping
-    public List<ChildDto> getAll() {
-        return childService.getAll();
+    public List<ChildDto> getAllAccessible() {
+        return childService.getAllAccessible();
     }
 }

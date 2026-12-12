@@ -1,31 +1,52 @@
 package se.yrgo.userservice.service;
 
 import org.jspecify.annotations.NonNull;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 import se.yrgo.userservice.data.ChildRepository;
 import se.yrgo.userservice.domain.Child;
-import se.yrgo.userservice.domain.User;
+import se.yrgo.userservice.domain.Role;
 import se.yrgo.userservice.dto.ChildDto;
 import se.yrgo.userservice.dto.DtoMapper;
 import se.yrgo.userservice.error.EntityNotFoundException;
+import se.yrgo.userservice.security.CurrentUser;
 
 import java.util.List;
-import java.util.Set;
 
 @Service
 @Transactional
 public class ChildService {
     private final ChildRepository childRepository;
+    private final UserService userService;
 
-    public ChildService(ChildRepository childRepository) {
+    public ChildService(ChildRepository childRepository, UserService userService) {
         this.childRepository = childRepository;
+        this.userService = userService;
     }
 
-    public List<ChildDto> getAll() {
-        List<Child> children = childRepository.findAll();
+    public List<ChildDto> getAllAccessible() {
+        List<Child> children;
+
+        switch (CurrentUser.getRole()) {
+            case Role.ADMIN -> children = childRepository.findAll();
+            case Role.TEACHER -> children = findAccessibleForTeacher();
+            case Role.PARENT -> children = findAccessibleForParent();
+            default -> throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Access denied, user not authorized.");
+        }
 
         return children.stream().map(DtoMapper::toDto).toList();
+    }
+
+    private List<Child> findAccessibleForParent() {
+        var parent = userService.findByEmail(CurrentUser.email());
+        return childRepository.findByGuardians_Id(parent.id());
+    }
+
+    private List<Child> findAccessibleForTeacher() {
+        var teacher = userService.findByEmail(CurrentUser.email());
+        return childRepository.findDistinctByEnrolledClass_Teachers_Id(teacher.id());
     }
 
     public ChildDto findById(@NonNull Long id) {

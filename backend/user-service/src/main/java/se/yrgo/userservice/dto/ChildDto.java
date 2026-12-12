@@ -1,5 +1,6 @@
 package se.yrgo.userservice.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import se.yrgo.userservice.domain.SchoolGroup;
 import se.yrgo.userservice.domain.User;
 
@@ -12,6 +13,8 @@ public record ChildDto(
         String lastName,
         LocalDate dateOfBirth,
         String notes,
+        @JsonIgnore
         Set<User> guardians,
+        @JsonIgnore
         SchoolGroup enrolledClass) {
 }
