@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import se.yrgo.userservice.dto.child.ChildDto;
 import se.yrgo.userservice.dto.schoolgroup.CreateSchoolGroupRequest;
 import se.yrgo.userservice.dto.schoolgroup.SchoolGroupDto;
+import se.yrgo.userservice.dto.schoolgroup.UpdateSchoolGroupRequest;
 import se.yrgo.userservice.service.SchoolGroupService;
 
 import java.util.List;
@@ -41,6 +42,12 @@ public class SchoolGroupController {
     @PreAuthorize("hasRole('ADMIN')")
     public SchoolGroupDto create(@Valid @RequestBody CreateSchoolGroupRequest request) {
         return schoolGroupService.create(request);
+    }
+
+    @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public SchoolGroupDto update(@PathVariable Long id, @RequestBody UpdateSchoolGroupRequest request) {
+        return schoolGroupService.update(id, request);
     }
 }
 

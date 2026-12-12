@@ -14,6 +14,7 @@ import se.yrgo.userservice.dto.DtoMapper;
 import se.yrgo.userservice.dto.child.ChildDto;
 import se.yrgo.userservice.dto.schoolgroup.CreateSchoolGroupRequest;
 import se.yrgo.userservice.dto.schoolgroup.SchoolGroupDto;
+import se.yrgo.userservice.dto.schoolgroup.UpdateSchoolGroupRequest;
 
 import java.util.List;
 
@@ -63,5 +64,20 @@ public class SchoolGroupService {
 
     private boolean isExisting(@NotBlank String name) {
         return !schoolGroupRepository.findByClassName(name).isEmpty();
+    }
+
+    public SchoolGroupDto update(Long id, UpdateSchoolGroupRequest request) {
+        SchoolGroup existing = schoolGroupRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        if (request.name() != null && !request.name().isBlank()) {
+            existing.setClassName(request.name());
+        }
+
+        if (request.description() != null && !request.description().isBlank()) {
+            existing.setDescription(request.description());
+        }
+
+        return DtoMapper.toDto(schoolGroupRepository.save(existing));
     }
 }
