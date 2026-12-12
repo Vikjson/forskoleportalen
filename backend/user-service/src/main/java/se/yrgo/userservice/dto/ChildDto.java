@@ -1,20 +1,13 @@
 package se.yrgo.userservice.dto;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import se.yrgo.userservice.domain.SchoolGroup;
-import se.yrgo.userservice.domain.User;
-
-import java.time.LocalDate;
-import java.util.Set;
+import java.util.List;
 
 public record ChildDto(
         Long id,
         String firstName,
         String lastName,
-        LocalDate dateOfBirth,
-        String notes,
-        @JsonIgnore
-        Set<User> guardians,
-        @JsonIgnore
-        SchoolGroup enrolledClass) {
+        Long classId,
+        String className,
+        List<Long> parentIds,
+        List<Long> teacherIds) {
 }

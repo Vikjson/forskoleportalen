@@ -10,7 +10,9 @@ public class DtoMapper {
     }
 
     public static ChildDto toDto(Child child) {
-        return new ChildDto(child.getId(), child.getFirstName(), child.getLastName(), child.getDateOfBirth(),
-                child.getNotes(), child.getGuardians(), child.getEnrolledClass());
+        return new ChildDto(child.getId(), child.getFirstName(), child.getLastName(),
+                child.getEnrolledClass().getId(), child.getEnrolledClass().getClassName(),
+                child.getGuardians().stream().map(User::getId).toList(),
+                child.getEnrolledClass().getTeachers().stream().map(User::getId).toList());
     }
 }
