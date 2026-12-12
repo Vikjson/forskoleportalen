@@ -57,6 +57,9 @@ public class ChildService {
         Child child = childRepository.findById(id).orElseThrow(() ->
                 new EntityNotFoundException("No child could be found with ID " + id));
 
+        if (!canAccess(child)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "User not authorized for procedure.");
+        }
         return DtoMapper.toDto(child);
     }
 
@@ -67,4 +70,15 @@ public class ChildService {
 //        guardians.forEach(g -> publishLinked(saved, g));
 //        return DtoMapper.toDto(saved);
 //    }
+
+    private boolean canAccess(Child child) {
+        if (CurrentUser.isAdmin()) {
+            return true;
+        }
+        String userEmail = CurrentUser.email();
+        boolean isParent = child.getGuardians().stream().anyMatch(g -> g.getEmail().equals(userEmail));
+        boolean isTeacher = child.getEnrolledClass() != null
+                && child.getEnrolledClass().getTeachers().stream().anyMatch(t -> t.getEmail().equals(userEmail));
+        return isParent || isTeacher;
+    }
 }
