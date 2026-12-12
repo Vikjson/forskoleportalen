@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 //  uses uniqueConstranint to setting up a Schedule belongs to only one Child.
-@Table(
+@Table( name = "schedules",
         uniqueConstraints = @UniqueConstraint(
                 columnNames = {"child_id", "week_start_date"}
         )

@@ -26,7 +26,6 @@
 -- One schedule per child for the week beginning Monday 2026-12-14.
 -- updated_by contains the ID of the user who last updated the schedule.
 -- =========================================================
-
 INSERT INTO schedules (id, child_id, week_start_date, updated_by, updated_at) VALUES (1, 1, '2026-12-14', 2, '2026-12-11 15:30:00');
 INSERT INTO schedules (id, child_id, week_start_date, updated_by, updated_at) VALUES (2, 2, '2026-12-14', 3, '2026-12-11 15:30:00');
 INSERT INTO schedules (id, child_id, week_start_date, updated_by, updated_at) VALUES (3, 3, '2026-12-14', 2, '2026-12-11 15:30:00');

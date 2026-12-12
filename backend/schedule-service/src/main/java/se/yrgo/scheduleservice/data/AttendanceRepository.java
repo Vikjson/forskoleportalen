@@ -13,15 +13,24 @@ import java.util.Optional;
 
 public interface AttendanceRepository extends JpaRepository<ChildAttendance, Long> {
 
-    Optional<ChildAttendance> findByChildIdAndDate(Long childId, LocalDate attendanceDate);
+    Optional<ChildAttendance> findByChildIdAndAttendanceDate(
+            Long childId,
+            LocalDate attendanceDate
+    );
 
     List<ChildAttendance> findTop30ByChildIdOrderByAttendanceDateDesc(Long childId);
 
-    @Query("select a from ChildAttendance a where a.childId in :childIds and a.attendanceDate = :entryDate")
-    List<ChildAttendance> findForChildrenOnDate(@Param("childIds") Collection<Long> childIds,
-                                                @Param("attendanceDate") LocalDate attendanceDate);
+    @Query("""
+            SELECT a FROM ChildAttendance a
+            WHERE a.childId IN :childIds
+            AND a.attendanceDate = :attendanceDate
+            """)
+    List<ChildAttendance> findForChildrenOnDate(
+            @Param("childIds") Collection<Long> childIds,
+            @Param("attendanceDate") LocalDate attendanceDate
+    );
 
     @Modifying
-    @Query("delete from ChildAttendance a where a.childId = :childId")
+    @Query("DELETE FROM ChildAttendance a WHERE a.childId = :childId")
     void deleteByChildId(@Param("childId") Long childId);
 }

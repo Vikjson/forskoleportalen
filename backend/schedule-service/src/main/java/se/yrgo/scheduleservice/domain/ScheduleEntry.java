@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 @Entity
+@Table(name = "schedule_entries")
 public class ScheduleEntry {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

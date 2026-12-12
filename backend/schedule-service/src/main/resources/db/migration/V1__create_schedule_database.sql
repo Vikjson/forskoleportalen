@@ -1,7 +1,6 @@
 -- =========================================
 -- 1. SCHEDULES
 -- =========================================
-
 CREATE TABLE schedules (
                            id BIGINT AUTO_INCREMENT PRIMARY KEY,
                            child_id BIGINT NOT NULL,

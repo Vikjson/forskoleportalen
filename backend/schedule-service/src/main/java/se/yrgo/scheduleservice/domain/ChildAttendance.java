@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
+@Table(name = "child_attendance")
 public class ChildAttendance {
 
     @Id
