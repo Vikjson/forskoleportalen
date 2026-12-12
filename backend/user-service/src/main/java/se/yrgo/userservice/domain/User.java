@@ -12,6 +12,8 @@ public class User {
     @Column(nullable = false, unique = true)
     String email;
     @Column(nullable = false)
+    private String passwordHash;
+    @Column(nullable = false)
     String firstName;
     @Column(nullable = false)
     String lastName;
@@ -48,6 +50,10 @@ public class User {
 
     public String getEmail() {
         return email;
+    }
+
+    public String getPasswordHash() {
+        return passwordHash;
     }
 
     public String getFirstName() {
@@ -94,6 +100,10 @@ public class User {
         this.role = role;
     }
 
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
+
     @Override
     public final boolean equals(Object o) {
         if (!(o instanceof User user)) return false;
@@ -107,6 +117,10 @@ public class User {
         result = 31 * result + firstName.hashCode();
         result = 31 * result + lastName.hashCode();
         return result;
+    }
+
+    public String getFullName() {
+        return  firstName + " " + lastName;
     }
 }
 

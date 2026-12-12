@@ -7,6 +7,7 @@ x-service-env: &service-env
 #  ACTIVEMQ_USER: admin
 #  ACTIVEMQ_PASSWORD: admin
   REDIS_HOST: redis
+  REDIS_PORT: 6379
   TZ: Europe/Stockholm
   DB_USER: forskola
   DB_PASSWORD: forskola
@@ -39,6 +40,10 @@ services:
       eureka-server:
         condition: service_healthy
 
+  redis:
+    image: redis:7.4-alpine
+    ports:
+      - "6379:6379"
 
   communication-db:
     image: mysql:8.4
@@ -100,9 +105,9 @@ services:
         condition: service_healthy
       eureka-server:
         condition: service_healthy
+      redis:
+        condition: service_started
 #      activemq:
-#        condition: service_started
-#      redis:
 #        condition: service_started
     restart: on-failure
 
