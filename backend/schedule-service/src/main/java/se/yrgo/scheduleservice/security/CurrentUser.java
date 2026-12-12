@@ -8,27 +8,34 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
-/** Hjälpmetoder för att läsa inloggad användare ur den delade sessionen. */
+/**
+ * Helper methods for retrieving the logged-in user from the shared session.
+ */
 public final class CurrentUser {
 
     private CurrentUser() {
     }
 
     public static Long id() {
-        return Long.valueOf(auth().getName()); // principal = användarens id (satt av user-service)
+        HttpSession session = request().getSession(false);
+        return session == null ? null : (Long) session.getAttribute("userId");
     }
 
     public static boolean hasRole(String role) {
         return auth().getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_" + role));
     }
 
-    /** Namnet som user-service sparade i sessionen, t.ex. "Lisa Lind". */
+    /**
+     * The name saved in the session by user-service, e.g. "Lisa Lind".
+     */
     public static String name() {
         HttpSession session = request().getSession(false);
-        return session == null ? null : (String) session.getAttribute("userName");
+        return session == null ? null : (String) session.getAttribute("userFullName");
     }
 
-    /** Cookie-headern, så att vi kan skicka med sessionen när vi anropar user-service. */
+    /**
+     * The cookie header, used to forward the session when calling user-service.
+     */
     public static String cookieHeader() {
         return request().getHeader(HttpHeaders.COOKIE);
     }
