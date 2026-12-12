@@ -3,6 +3,9 @@ package se.yrgo.userservice.dto;
 import se.yrgo.userservice.domain.Child;
 import se.yrgo.userservice.domain.SchoolGroup;
 import se.yrgo.userservice.domain.User;
+import se.yrgo.userservice.dto.child.ChildDto;
+import se.yrgo.userservice.dto.schoolgroup.SchoolGroupDto;
+import se.yrgo.userservice.dto.user.UserDto;
 
 public class DtoMapper {
     public static UserDto toDto(User user) {

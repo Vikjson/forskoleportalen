@@ -1,4 +1,4 @@
-package se.yrgo.userservice.dto;
+package se.yrgo.userservice.dto.user;
 
 import se.yrgo.userservice.domain.Role;
 

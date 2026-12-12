@@ -5,9 +5,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 import se.yrgo.userservice.data.SchoolGroupRepository;
-import se.yrgo.userservice.domain.SchoolGroup;
 import se.yrgo.userservice.dto.DtoMapper;
-import se.yrgo.userservice.dto.SchoolGroupDto;
+import se.yrgo.userservice.dto.schoolgroup.SchoolGroupDto;
 
 @Service
 public class SchoolGroupService {

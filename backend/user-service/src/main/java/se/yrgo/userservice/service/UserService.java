@@ -14,6 +14,9 @@ import se.yrgo.userservice.data.UserRepository;
 import se.yrgo.userservice.domain.Role;
 import se.yrgo.userservice.domain.User;
 import se.yrgo.userservice.dto.*;
+import se.yrgo.userservice.dto.user.UpdateUserRequest;
+import se.yrgo.userservice.dto.user.CreateUserRequest;
+import se.yrgo.userservice.dto.user.UserDto;
 import se.yrgo.userservice.error.EntityExistsException;
 import se.yrgo.userservice.error.EntityNotFoundException;
 
@@ -112,7 +115,7 @@ public class UserService {
     }
 
 
-    public UserDto create(@NonNull UserCreateRequest request) {
+    public UserDto create(@NonNull CreateUserRequest request) {
         validateUserRequestBody(request);
 
         if (checkUserExists(request.email())) {
@@ -138,7 +141,7 @@ public class UserService {
     }
 
 
-    private void validateUserRequestBody(@NonNull UserCreateRequest request) {
+    private void validateUserRequestBody(@NonNull CreateUserRequest request) {
         validateUserEmail(request.email());
         validateName(request.firstName());
         validateName(request.lastName());

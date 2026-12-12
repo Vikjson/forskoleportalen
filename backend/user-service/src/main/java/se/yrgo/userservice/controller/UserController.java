@@ -6,10 +6,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
-import se.yrgo.userservice.domain.User;
-import se.yrgo.userservice.dto.UpdateUserRequest;
-import se.yrgo.userservice.dto.UserCreateRequest;
-import se.yrgo.userservice.dto.UserDto;
+import se.yrgo.userservice.dto.user.UpdateUserRequest;
+import se.yrgo.userservice.dto.user.CreateUserRequest;
+import se.yrgo.userservice.dto.user.UserDto;
 import se.yrgo.userservice.security.CurrentUser;
 import se.yrgo.userservice.service.UserService;
 
@@ -43,7 +42,7 @@ public class UserController {
 
     @PostMapping
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<UserDto> createUser(@RequestBody @NonNull UserCreateRequest request) {
+    public ResponseEntity<UserDto> createUser(@RequestBody @NonNull CreateUserRequest request) {
         UserDto dto = userService.create(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(dto);
     }

@@ -1,4 +1,4 @@
-package se.yrgo.userservice.dto;
+package se.yrgo.userservice.dto.schoolgroup;
 
 import se.yrgo.userservice.domain.User;
 
