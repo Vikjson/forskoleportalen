@@ -74,11 +74,13 @@ services:
       build: ./backend/schedule-service
       environment:
         <<: *service-env
-        DB: jdbc:mysql://localhost:3308/schedule_db
+        DB_URL: jdbc:mysql://localhost:3308/schedule_db
       depends_on:
         schedule-db:
          condition: service_healthy
         eureka-server:
+          condition: service_started
+        redis:
           condition: service_started
       restart: on-failure
 
