@@ -123,6 +123,12 @@ public class ChildService {
         return DtoMapper.toDto(updated);
     }
 
+    public void delete(Long id) {
+        Child child = childRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        childRepository.delete(child);
+    }
 
     private boolean isNotNullOrBlank(String s) {
         if (s == null) {
@@ -183,6 +189,7 @@ public class ChildService {
 
         return guardians;
     }
+
 
 
 }

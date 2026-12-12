@@ -42,4 +42,11 @@ public class ChildController {
     public ChildDto update(@PathVariable Long id, @Valid @RequestBody UpdateChildRequest request) {
         return childService.update(id, request);
     }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasRole('ADMIN')")
+    public void delete(@PathVariable Long id) {
+        childService.delete(id);
+    }
 }
