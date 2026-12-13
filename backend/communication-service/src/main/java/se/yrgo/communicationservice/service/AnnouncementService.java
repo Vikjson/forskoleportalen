@@ -25,7 +25,7 @@ public class AnnouncementService {
     private final AnnouncementRepository repository;
 
     public AnnouncementService(AnnouncementRepository repository){
-        this. repository = repository;
+        this.repository = repository;
     }
 
     @Transactional(readOnly = true)
