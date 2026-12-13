@@ -26,6 +26,7 @@ public class AnnouncementController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('TEACHER', 'ADMIN')")
     public AnnouncementDto getById(@PathVariable Long id) {
         return service.findById(id);
     }

@@ -28,7 +28,19 @@ public class AnnouncementService {
 
     @Transactional(readOnly = true)
     public List<AnnouncementDto> findAll() {
-        return repository.findAllByOrderByCreatedAtDesc().stream()
+        List<Announcement> announcements;
+
+        if (CurrentUser.hasRole("PARENT")) {
+            announcements = repository.findFeedForParent(
+                    CurrentUser.id(),
+                    TargetType.ALL,
+                    TargetType.GROUP);
+
+        } else {
+            announcements = repository.findAllByOrderByCreatedAtDesc();
+        }
+
+        return announcements.stream()
                 .map(AnnouncementDto::from)
                 .toList();
     }
