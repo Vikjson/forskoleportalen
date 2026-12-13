@@ -23,7 +23,7 @@ public class SchoolGroup {
     private Set<User> teachers = new HashSet<>();
 
     @OneToMany(mappedBy = "enrolledClass")
-private Set<Child> childrenInClass = new HashSet<>();
+    private Set<Child> childrenInClass = new HashSet<>();
 
     public SchoolGroup() {
     }

@@ -87,7 +87,12 @@ public class SchoolGroupService {
     public void delete(Long id) {
         SchoolGroup existingGroup = getSchoolGroup(id);
 
-        childRepository.findByEnrolledClass_Id_OrderByFirstName(id).forEach(child -> child.setEnrolledClass(null));
+        if (!existingGroup.getChildrenInClass().isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "There are still children enrolled in this school class. " +
+                            "Please reassign the enrolled children to another school class before deleting this one.");
+        }
+
         schoolGroupRepository.delete(existingGroup);
     }
 
