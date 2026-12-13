@@ -2,16 +2,17 @@ package se.yrgo.userservice.domain;
 
 import jakarta.persistence.*;
 
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
 public class SchoolGroup {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
+    private Long id;
     @Column(nullable = false, unique = true)
-    String className;
-    String description;
+    private String className;
+    private String description;
 
     @ManyToMany
     @JoinTable(
@@ -19,12 +20,17 @@ public class SchoolGroup {
             joinColumns = @JoinColumn(name = "schoolgroup_id"),
             inverseJoinColumns = @JoinColumn(name = "user_id")
     )
-    Set<User> teachers;
+    private Set<User> teachers = new HashSet<>();
 
     @OneToMany(mappedBy = "enrolledClass")
-    Set<Child> childrenInClass;
+    private Set<Child> childrenInClass = new HashSet<>();
 
     public SchoolGroup() {
+    }
+
+    public SchoolGroup(String className, String description) {
+        this.className = className;
+        this.description = description;
     }
 
     public Long getId() {
@@ -45,5 +51,13 @@ public class SchoolGroup {
 
     public Set<Child> getChildrenInClass() {
         return childrenInClass;
+    }
+
+    public void setClassName(String className) {
+        this.className = className;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 }

@@ -1,0 +1,99 @@
+package se.yrgo.scheduleservice.service;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+import se.yrgo.scheduleservice.client.UserServiceClient;
+import se.yrgo.scheduleservice.data.AbsenceRepository;
+import se.yrgo.scheduleservice.domain.Absence;
+import se.yrgo.scheduleservice.dto.ScheduleDTO.*;
+import se.yrgo.scheduleservice.security.ChildAccessService;
+
+import java.time.LocalDate;
+import java.util.List;
+
+@Service
+public class AbsenceService {
+
+    private final AbsenceRepository absenceRepository;
+    private final UserServiceClient userServiceClient;
+    private final ChildAccessService childAccessService;
+
+    public AbsenceService(AbsenceRepository absenceRepository, UserServiceClient userServiceClient, ChildAccessService childAccessService) {
+        this.absenceRepository = absenceRepository;
+        this.userServiceClient = userServiceClient;
+        this.childAccessService = childAccessService;
+    }
+
+    @Transactional(readOnly = true)
+    public List<AbsenceDto> absencesForChild(Long childId, LocalDate dayOfWeek) {
+        childAccessService.checkChildAccess(childId);
+        List<Absence> list = dayOfWeek == null
+                ? absenceRepository.findByChildIdAndToDateGreaterThanEqualOrderByFromDate(childId, LocalDate.now())
+                : absenceRepository.findOverlapping(childId, ScheduleService.monday(dayOfWeek), ScheduleService.monday(dayOfWeek).plusDays(6));
+        return list.stream().map(AbsenceService::toDto).toList();
+    }
+
+    public AbsenceDto report(AbsenceRequest req) {
+        ChildDto child = childAccessService.checkChildAccess(req.childId());
+
+        if (req.toDate().isBefore(req.fromDate())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Slutdatum kan inte vara före startdatum"
+            );
+        }
+
+        Absence saved = absenceRepository.save(new Absence(
+                child.id(),
+                req.fromDate(),
+                req.toDate(),
+                req.type(),
+                req.note()
+        ));
+
+        return toDto(saved);
+    }
+
+    public void delete(Long id) {
+        Absence absence = absenceRepository.findById(id).
+                orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Absence not found"));
+        childAccessService.checkChildAccess(absence.getChildId());
+        absenceRepository.delete(absence);
+    }
+
+    public AbsenceDto update(Long id, AbsenceRequest req) {
+        Absence absence = absenceRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Absence not found"));
+
+        childAccessService.checkChildAccess(absence.getChildId());
+
+        if (!absence.getChildId().equals(req.childId())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Cannot change the child of an absence"
+            );
+        }
+
+        if (req.toDate().isBefore(req.fromDate())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "To date cannot be before from date"
+            );
+        }
+
+        absence.setFromDate(req.fromDate());
+        absence.setToDate(req.toDate());
+        absence.setType(req.type());
+        absence.setNote(req.note());
+
+        return toDto(absenceRepository.save(absence));
+    }
+
+    static AbsenceDto toDto(Absence a) {
+        return new AbsenceDto(a.getId(), a.getChildId(), a.getFromDate(), a.getToDate(), a.getType().name(),
+                a.getNote(), a.getReportedByName(), a.getCreatedAt());
+    }
+}

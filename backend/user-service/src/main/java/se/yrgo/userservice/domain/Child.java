@@ -3,26 +3,28 @@ package se.yrgo.userservice.domain;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
 public class Child {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
+    private Long id;
     @Column(nullable = false)
-    String firstName;
+    private String firstName;
     @Column(nullable = false)
-    String lastName;
-//        String personalIdentityNumber,
-
+    private String lastName;
+    private LocalDate dateOfBirth;
+    private String notes;
     @JsonIgnore
     @ManyToMany(mappedBy = "children")
-    Set<User> guardians;
+    private Set<User> guardians = new HashSet<>();
 
     @ManyToOne
     @JoinColumn(name = "class_id", nullable = false)
-    SchoolGroup enrolledClass;
+    private SchoolGroup enrolledClass;
 
     public Child() {
     }
@@ -45,5 +47,33 @@ public class Child {
 
     public SchoolGroup getEnrolledClass() {
         return enrolledClass;
+    }
+
+    public LocalDate getDateOfBirth() {
+        return dateOfBirth;
+    }
+
+    public String getNotes() {
+        return notes;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public void setDateOfBirth(LocalDate dateOfBirth) {
+        this.dateOfBirth = dateOfBirth;
+    }
+
+    public void setNotes(String notes) {
+        this.notes = notes;
+    }
+
+    public void setEnrolledClass(SchoolGroup enrolledClass) {
+        this.enrolledClass = enrolledClass;
     }
 }
