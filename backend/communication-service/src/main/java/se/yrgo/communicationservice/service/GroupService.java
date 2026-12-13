@@ -9,6 +9,7 @@ import se.yrgo.communicationservice.domain.GroupMember;
 import se.yrgo.communicationservice.domain.ParentGroup;
 import se.yrgo.communicationservice.dto.ParentGroupDto;
 import se.yrgo.communicationservice.dto.ParentGroupRequest;
+import se.yrgo.communicationservice.security.CurrentUser;
 
 import java.util.List;
 
@@ -31,8 +32,7 @@ public class GroupService {
         ParentGroup group = new ParentGroup();
         group.setName(request.name());
         group.setDescription(request.description());
-        //TODO: sätt riktigt ID
-        group.setCreatedById(1L);   // tillfälligt, tills inloggningen finns
+        group.setCreatedById(CurrentUser.id());
 
         for (Long userId : request.memberIds()) {
             GroupMember member = new GroupMember();
