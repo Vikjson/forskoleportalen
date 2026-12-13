@@ -5,7 +5,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import se.yrgo.communicationservice.data.AnnouncementRepository;
+import se.yrgo.communicationservice.data.ParentGroupRepository;
 import se.yrgo.communicationservice.domain.Announcement;
+import se.yrgo.communicationservice.domain.ParentGroup;
 import se.yrgo.communicationservice.domain.TargetType;
 import se.yrgo.communicationservice.dto.AnnouncementDto;
 import se.yrgo.communicationservice.dto.AnnouncementRequest;
@@ -21,22 +23,24 @@ public class AnnouncementService {
     private static final Long TEMP_AUTHOR_ID = 1L;
     private static final String TEMP_AUTHOR_NAME = "Inloggad lärare";
 
+    private final ParentGroupRepository groupRepository;
 
     private final AnnouncementRepository repository;
 
-    public AnnouncementService(AnnouncementRepository repository){
+    public AnnouncementService(AnnouncementRepository repository, ParentGroupRepository groupRepository) {
         this.repository = repository;
+        this.groupRepository = groupRepository;
     }
 
     @Transactional(readOnly = true)
-    public List<AnnouncementDto> findAll(){
+    public List<AnnouncementDto> findAll() {
         return repository.findAllByOrderByCreatedAtDesc().stream()
                 .map(AnnouncementDto::from)
                 .toList();
     }
 
     @Transactional(readOnly = true)
-    public AnnouncementDto findById(Long id){
+    public AnnouncementDto findById(Long id) {
         return AnnouncementDto.from(getOrThrow(id));
     }
 
@@ -75,8 +79,17 @@ public class AnnouncementService {
             if (request.targetId() == null) {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Välj vem utskicket ska gå till");
             }
+
             announcement.setTargetId(request.targetId());
-            announcement.setTargetName(request.targetName());
+
+            if (request.targetType() == TargetType.GROUP) {
+                ParentGroup group = groupRepository.findById(request.targetId())
+                        .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Gruppen finns inte"));
+                announcement.setTargetName(group.getName());
+            } else {
+                announcement.setTargetName(request.targetName());
+            }
+
         }
     }
 
