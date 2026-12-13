@@ -2,25 +2,26 @@ package se.yrgo.userservice.domain;
 
 import jakarta.persistence.*;
 
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
+    private Long id;
     @Column(nullable = false, unique = true)
-    String email;
+    private String email;
     @Column(nullable = false)
     private String passwordHash;
     @Column(nullable = false)
-    String firstName;
+    private String firstName;
     @Column(nullable = false)
-    String lastName;
-    String phone;
+    private String lastName;
+    private String phone;
     //        String personalIdentityNumber,
     @Enumerated(EnumType.STRING)
-    Role role;
+    private Role role;
 
     @ManyToMany
     @JoinTable(
@@ -28,16 +29,17 @@ public class User {
             joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "child_id")
     )
-    Set<Child> children;
+    private Set<Child> children = new HashSet<>();
 
     @ManyToMany(mappedBy = "teachers")
-    Set<SchoolGroup> teacherForGroups;
+    private Set<SchoolGroup> teacherForGroups = new HashSet<>();
 
     public User() {
     }
 
-    public User(String email, String firstName, String lastName, String phone, Role role) {
+    public User(String email, String passwordHash, String firstName, String lastName, String phone, Role role) {
         this.email = email;
+        this.passwordHash = passwordHash;
         this.firstName = firstName;
         this.lastName = lastName;
         this.phone = phone;

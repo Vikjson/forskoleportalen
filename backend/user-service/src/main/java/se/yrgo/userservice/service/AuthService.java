@@ -16,7 +16,7 @@ import org.springframework.web.server.ResponseStatusException;
 import se.yrgo.userservice.data.UserRepository;
 import se.yrgo.userservice.domain.User;
 import se.yrgo.userservice.dto.DtoMapper;
-import se.yrgo.userservice.dto.UserDto;
+import se.yrgo.userservice.dto.user.UserDto;
 import se.yrgo.userservice.security.CurrentUser;
 import se.yrgo.userservice.security.LoginRequest;
 

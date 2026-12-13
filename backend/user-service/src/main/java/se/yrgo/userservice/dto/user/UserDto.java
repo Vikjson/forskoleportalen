@@ -1,9 +1,6 @@
-package se.yrgo.userservice.dto;
+package se.yrgo.userservice.dto.user;
 
-import se.yrgo.userservice.domain.Child;
 import se.yrgo.userservice.domain.Role;
-
-import java.util.Set;
 
 public record UserDto(
         Long id,
