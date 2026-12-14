@@ -4,6 +4,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+import se.yrgo.communicationservice.client.UserServiceClient;
 import se.yrgo.communicationservice.data.AnnouncementRepository;
 import se.yrgo.communicationservice.data.ParentGroupRepository;
 import se.yrgo.communicationservice.domain.Announcement;
@@ -11,19 +12,25 @@ import se.yrgo.communicationservice.domain.ParentGroup;
 import se.yrgo.communicationservice.domain.TargetType;
 import se.yrgo.communicationservice.dto.AnnouncementDto;
 import se.yrgo.communicationservice.dto.AnnouncementRequest;
+import se.yrgo.communicationservice.dto.ChildDto;
 import se.yrgo.communicationservice.security.CurrentUser;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 @Transactional
 public class AnnouncementService {
     private final ParentGroupRepository groupRepository;
     private final AnnouncementRepository repository;
+    private final UserServiceClient userServiceClient;
 
-    public AnnouncementService(AnnouncementRepository repository, ParentGroupRepository groupRepository) {
+    public AnnouncementService(AnnouncementRepository repository,
+                               ParentGroupRepository groupRepository,
+                               UserServiceClient userServiceClient) {
         this.repository = repository;
         this.groupRepository = groupRepository;
+        this.userServiceClient = userServiceClient;
     }
 
     @Transactional(readOnly = true)
@@ -31,11 +38,19 @@ public class AnnouncementService {
         List<Announcement> announcements;
 
         if (CurrentUser.hasRole("PARENT")) {
+            // Avdelningarna där förälderns barn går, hämtas från user-service
+            List<Long> classIds = userServiceClient.getMyChildren().stream()
+                    .map(ChildDto::classId)
+                    .filter(Objects::nonNull)
+                    .distinct()
+                    .toList();
+
             announcements = repository.findFeedForParent(
                     CurrentUser.id(),
+                    classIds,
                     TargetType.ALL,
-                    TargetType.GROUP);
-
+                    TargetType.GROUP,
+                    TargetType.SCHOOL_GROUP);
         } else {
             announcements = repository.findAllByOrderByCreatedAtDesc();
         }
