@@ -39,11 +39,12 @@ export interface Child {
 }
 
 // schedule-service
+
 export interface ScheduleEntry {
     id?: number | null
-    date: string
-    dropOff: string
-    pickUp: string
+    entryDate: string
+    dropOffTime: string | null
+    pickUpTime: string | null
     note?: string | null
 }
 
