@@ -1,15 +1,13 @@
 // Typer som matchar backendens DTO:er
-
 export type Role = 'ADMIN' | 'TEACHER' | 'PARENT'
 
-// ----- user-service (Person A) -----
 export interface User {
-  id: number
-  email: string
-  firstName: string
-  lastName: string
-  phone?: string | null
-  roles: Role[]
+    id: number
+    email: string
+    firstName: string
+    lastName: string
+    phone?: string | null
+    role: Role
 }
 
 export interface Person {
@@ -25,34 +23,30 @@ export interface SchoolClass {
 }
 
 export interface Child {
-  id: number
-  firstName: string
-  lastName: string
-  dateOfBirth?: string | null
-  notes?: string | null
-  classId?: number | null
-  className?: string | null
-  parents: Person[]
-  teachers: Person[]
-  parentIds: number[]
-  teacherIds: number[]
+    id: number
+    firstName: string
+    lastName: string
+    classId: number
+    className: string
+    parentIds: number[]
+    teacherIds: number[]
 }
 
 // ----- schedule-service (Person B) -----
 export interface ScheduleEntry {
-  id?: number | null
-  date: string
-  dropOff: string
-  pickUp: string
-  note?: string | null
+    id?: number | null
+    entryDate: string
+    dropOffTime: string | null
+    pickUpTime: string | null
+    note?: string | null
 }
 
 export interface Schedule {
-  id: number | null
-  childId: number
-  weekStart: string
-  updatedAt: string | null
-  entries: ScheduleEntry[]
+    id: number | null
+    childId: number
+    weekStartDate: string
+    updatedAt: string | null
+    entries: ScheduleEntry[]
 }
 
 export interface Attendance {
