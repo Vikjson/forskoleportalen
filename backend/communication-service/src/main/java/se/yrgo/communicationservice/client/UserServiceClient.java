@@ -7,6 +7,7 @@ import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.server.ResponseStatusException;
@@ -34,6 +35,24 @@ public class UserServiceClient {
                     .retrieve()
                     .body(new ParameterizedTypeReference<>() {
                     });
+        } catch (RestClientException e) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "user-service svarar inte");
+        }
+    }
+
+    /**
+     * Hämtar ett barn. user-service kontrollerar att den inloggade får se barnet
+     * och svarar 403 om inte, eller 404 om barnet inte finns.
+     */
+    public ChildDto getChild(Long childId) {
+        try {
+            return restClient.get()
+                    .uri("/api/children/{id}", childId)
+                    .header(HttpHeaders.COOKIE, CurrentUser.cookieHeader())
+                    .retrieve()
+                    .body(ChildDto.class);
+        } catch (HttpClientErrorException e) {
+            throw new ResponseStatusException(e.getStatusCode(), "Du har inte behörighet att se information om det här barnet.");
         } catch (RestClientException e) {
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "user-service svarar inte");
         }
