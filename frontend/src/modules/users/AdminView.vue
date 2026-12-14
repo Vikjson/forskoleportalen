@@ -14,13 +14,13 @@ const children = ref<Child[]>([])
 const error = ref('')
 const message = ref('')
 
-const teachers = computed(() => staff.value.filter((u) => u.roles.includes('TEACHER')))
+const teachers = computed(() => staff.value.filter((u: User) => u.role === 'TEACHER'))
 
 async function load() {
   try {
     const [all, cls, kids] = await Promise.all([userApi.users(), userApi.classes(), userApi.children()])
-    staff.value = all.filter((u) => u.roles.some((r) => r === 'ADMIN' || r === 'TEACHER'))
-    guardians.value = all.filter((u) => u.roles.includes('PARENT'))
+    staff.value = all.filter((u) => u.role === 'ADMIN' || u.role === 'TEACHER')
+    guardians.value = all.filter((u) => u.role === 'PARENT')
     classes.value = cls
     children.value = kids
   } catch (e) {
@@ -275,7 +275,7 @@ onMounted(load)
           <tr v-for="u in staff" :key="u.id">
             <td>{{ u.firstName }} {{ u.lastName }}</td>
             <td>{{ u.email }}</td>
-            <td>{{ u.roles.includes('ADMIN') ? 'Admin' : 'Lärare' }}</td>
+            <td>{{ u.role === 'ADMIN' ? 'Admin' : 'Lärare' }}</td>
             <td><button class="link" @click="remove('user', u.id, u.firstName)">Ta bort</button></td>
           </tr>
         </tbody>
