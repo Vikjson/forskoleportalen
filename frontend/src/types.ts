@@ -75,7 +75,7 @@ export interface TodayRow {
   absence: AbsenceType | null
 }
 
-export type AbsenceType = 'SICK' | 'LEAVE'
+export type AbsenceType = 'SICK' | 'DAY_OFF'
 
 export interface Absence {
   id: number

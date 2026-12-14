@@ -50,7 +50,7 @@ public class ChildAttendanceService {
 
         LocalDate today = LocalDate.now();
 
-        List<ChildDto> children = userServiceClient.getAllChildren();
+        List<ChildDto> children = userServiceClient.getAllMyChildren();
 
         if (children.isEmpty()) {
             return List.of();

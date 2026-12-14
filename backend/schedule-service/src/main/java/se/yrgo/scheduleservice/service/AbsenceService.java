@@ -17,12 +17,10 @@ import java.util.List;
 public class AbsenceService {
 
     private final AbsenceRepository absenceRepository;
-    private final UserServiceClient userServiceClient;
     private final ChildAccessService childAccessService;
 
     public AbsenceService(AbsenceRepository absenceRepository, UserServiceClient userServiceClient, ChildAccessService childAccessService) {
         this.absenceRepository = absenceRepository;
-        this.userServiceClient = userServiceClient;
         this.childAccessService = childAccessService;
     }
 

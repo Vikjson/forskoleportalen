@@ -22,7 +22,7 @@ public class AbsenceController {
     }
 
     @GetMapping("/child/{childId}")
-    @PreAuthorize("hasAnyRole('PARENT', 'TEACHER')")
+    @PreAuthorize("hasAnyRole('PARENT', 'TEACHER', 'ADMIN')")
     public List<AbsenceDto> getAbsencesForChild(@PathVariable Long childId,
                                                 @RequestParam(required = false) LocalDate dayOfWeek) {
         return absenceService.absencesForChild(childId, dayOfWeek);
@@ -36,13 +36,13 @@ public class AbsenceController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAnyRole('PARENT', 'TEACHER')")    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasAnyRole('TEACHER', 'ADMIN')")    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         absenceService.delete(id);
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyRole('PARENT', 'TEACHER')")
+    @PreAuthorize("hasAnyRole('PARENT', 'TEACHER', 'ADMIN')")
     public AbsenceDto update(@PathVariable Long id,
                              @Valid @RequestBody AbsenceRequest absenceRequest) {
         return absenceService.update(id, absenceRequest);

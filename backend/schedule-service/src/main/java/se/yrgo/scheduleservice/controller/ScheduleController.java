@@ -22,20 +22,20 @@ public class ScheduleController {
     }
 
     @GetMapping("/child/{childId}")
-    @PreAuthorize("hasAnyRole('PARENT', 'TEACHER')")
+    @PreAuthorize("hasAnyRole('PARENT', 'TEACHER', 'ADMIN')")
     public ScheduleDto get(@PathVariable Long childId,
                            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dayOfWeek) {
         return scheduleService.getWeek(childId, dayOfWeek == null ? LocalDate.now() : dayOfWeek);
     }
 
     @PutMapping("/child/{childId}")
-    @PreAuthorize("hasAnyRole('PARENT', 'TEACHER')")
+    @PreAuthorize("hasAnyRole('PARENT', 'TEACHER', 'ADMIN')")
     public ScheduleDto save(@PathVariable Long childId, @Valid @RequestBody SaveScheduleRequest req) {
         return scheduleService.saveWeek(childId, req);
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAnyRole('PARENT', 'TEACHER')")
+    @PreAuthorize("hasAnyRole('PARENT', 'TEACHER', 'ADMIN')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         scheduleService.delete(id);

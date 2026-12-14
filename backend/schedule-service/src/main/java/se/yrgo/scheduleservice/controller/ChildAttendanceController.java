@@ -18,31 +18,31 @@ public class ChildAttendanceController {
     }
 
     @GetMapping("/today")
-    @PreAuthorize("hasRole('TEACHER')")
+    @PreAuthorize("hasAnyRole('PARENT', 'TEACHER', 'ADMIN')")
     public List<TodayDto> today() {
         return childAttendanceService.today();
     }
 
     @GetMapping("/child/{childId}/history")
-    @PreAuthorize("hasRole('TEACHER')")
+    @PreAuthorize("hasAnyRole('PARENT', 'TEACHER', 'ADMIN')")
     public List<ChildAttendanceDto> history(@PathVariable Long childId) {
         return childAttendanceService.history(childId);
     }
 
     @PostMapping("/{childId}/check-in")
-    @PreAuthorize("hasRole('TEACHER')")
+    @PreAuthorize("hasAnyRole('TEACHER', 'ADMIN')")
     public ChildAttendanceDto checkIn(@PathVariable Long childId) {
         return childAttendanceService.checkIn(childId);
     }
 
     @PostMapping("/{childId}/check-out")
-    @PreAuthorize("hasRole('TEACHER')")
+    @PreAuthorize("hasAnyRole('TEACHER', 'ADMIN')")
     public ChildAttendanceDto checkOut(@PathVariable Long childId) {
         return childAttendanceService.checkOut(childId);
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasRole('TEACHER')")
+    @PreAuthorize("hasAnyRole('TEACHER', 'ADMIN')")
     public ChildAttendanceDto update(
             @PathVariable Long id,
             @RequestBody ChildAttendanceUpdateRequest request) {
@@ -50,7 +50,7 @@ public class ChildAttendanceController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('TEACHER')")
+    @PreAuthorize("hasAnyRole('TEACHER', 'ADMIN')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         childAttendanceService.delete(id);

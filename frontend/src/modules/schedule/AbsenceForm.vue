@@ -14,7 +14,7 @@ const list = ref<Absence[]>([])
 const error = ref('')
 const message = ref('')
 
-const typeLabel: Record<AbsenceType, string> = { SICK: 'Sjuk', LEAVE: 'Ledig / annan frånvaro' }
+const typeLabel: Record<AbsenceType, string> = { SICK: 'Sjuk', DAY_OFF: 'Ledig / annan frånvaro' }
 
 async function load() {
   try {
@@ -62,7 +62,7 @@ watch(() => form.fromDate, (from) => {
           <label>Typ</label>
           <select v-model="form.type">
             <option value="SICK">Sjuk</option>
-            <option value="LEAVE">Ledig / annan frånvaro</option>
+            <option value="DAY_OFF">Ledig / annan frånvaro</option>
           </select>
         </div>
         <div>
