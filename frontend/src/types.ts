@@ -1,6 +1,8 @@
-// Typer som matchar backendens DTO:er
+// Types matching backend DTOs
+
 export type Role = 'ADMIN' | 'TEACHER' | 'PARENT'
 
+// user-service
 export interface User {
     id: number
     email: string
@@ -11,28 +13,33 @@ export interface User {
 }
 
 export interface Person {
-  id: number
-  name: string
+    id: number
+    name: string
 }
 
-export interface SchoolClass {
-  id: number
-  name: string
-  description?: string | null
-  teachers: Person[]
+export interface SchoolGroup {
+    id: number
+    name: string
+    description?: string | null
+    teachers: Person[]
 }
 
 export interface Child {
     id: number
     firstName: string
     lastName: string
-    classId: number
-    className: string
+    dateOfBirth?: string | null
+    notes?: string | null
+    classId?: number | null
+    className?: string | null
+    parents: Person[]
+    teachers: Person[]
     parentIds: number[]
     teacherIds: number[]
 }
 
-// ----- schedule-service (Person B) -----
+// schedule-service
+
 export interface ScheduleEntry {
     id?: number | null
     entryDate: string

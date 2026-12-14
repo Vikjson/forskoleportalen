@@ -47,7 +47,8 @@ onUnmounted(() => window.clearInterval(timer))
       <RouterLink v-if="hasRole('ADMIN')" to="/admin">Admin</RouterLink>
     </nav>
     <div class="who">
-      <span>{{ auth.user.firstName }} · {{ roleLabel[auth.user.role] }}</span>      <button class="link" @click="signOut">Logga ut</button>
+      <span>{{ auth.user.firstName }} · {{ roleLabel[auth.user.role] + ', ' }}</span>
+      <button class="link" @click="signOut">Logga ut</button>
     </div>
   </header>
   <main class="container">

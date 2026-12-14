@@ -4,7 +4,6 @@ COPY pom.xml .
 COPY src ./src
 RUN mvn -B -q package
 
-
 FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar

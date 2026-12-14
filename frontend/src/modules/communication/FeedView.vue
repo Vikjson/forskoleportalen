@@ -1,14 +1,14 @@
 <script setup lang="ts">
 // Person C: informationsflöde, nya utskick och föräldragrupper
 import { onMounted, reactive, ref } from 'vue'
-import type { Announcement, Group, SchoolClass, TargetType, User } from '../../types'
+import type { Announcement, Group, SchoolGroup, TargetType, User } from '../../types'
 import { commApi } from './api'
 import { userApi } from '../users/api'
 import { auth, hasRole, isStaff } from '../../auth'
 import { dateTime } from '../../utils'
 
 const items = ref<Announcement[]>([])
-const classes = ref<SchoolClass[]>([])
+const classes = ref<SchoolGroup[]>([])
 const groups = ref<Group[]>([])
 const parents = ref<User[]>([])
 const error = ref('')

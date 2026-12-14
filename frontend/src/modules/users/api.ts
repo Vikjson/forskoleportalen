@@ -1,6 +1,6 @@
 // Person A: anrop till user-service (via gatewayen)
-import {del, get, post, put} from '../../api/http'
-import type {Child, Role, SchoolClass, User} from '../../types'
+import { del, get, post, put } from '../../api/http'
+import type { Child, Role, SchoolGroup, User } from '../../types'
 
 export interface NewStaff {
     email: string
@@ -12,22 +12,22 @@ export interface NewStaff {
 }
 
 export interface NewGuardian {
-    firstName: string
-    lastName: string
-    email: string
-    phone?: string
-    password: string
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string
+  password: string
 }
 
 /** Barn + vårdnadshavare: befintliga (parentIds) och/eller nya (newParents). Minst en krävs. */
 export interface ChildForm {
-    firstName: string
-    lastName: string
-    dateOfBirth?: string | null
-    notes?: string | null
-    classId: number | null
-    parentIds: number[]
-    newParents: NewGuardian[]
+  firstName: string
+  lastName: string
+  dateOfBirth?: string | null
+  notes?: string | null
+  classId: number | null
+  parentIds: number[]
+  newParents: NewGuardian[]
 }
 
 export const userApi = {
@@ -41,16 +41,13 @@ export const userApi = {
     createStaff: (data: NewStaff) => post<User>('/api/users', data),
     deleteUser: (id: number) => del(`/api/users/${id}`),
 
-    classes: () => get<SchoolClass[]>('/api/classes'),
-    createClass: (name: string, description: string) => post<SchoolClass>('/api/classes', {
-        name,
-        description
-    }),
-    deleteClass: (id: number) => del(`/api/classes/${id}`),
-    addTeacher: (classId: number, teacherId: number) =>
-        post<SchoolClass>(`/api/classes/${classId}/teachers/${teacherId}`),
-    removeTeacher: (classId: number, teacherId: number) =>
-        del(`/api/classes/${classId}/teachers/${teacherId}`),
+  classes: () => get<SchoolGroup[]>('/api/classes'),
+  createClass: (name: string, description: string) => post<SchoolGroup>('/api/classes', { name, description }),
+  deleteClass: (id: number) => del(`/api/classes/${id}`),
+  addTeacher: (classId: number, teacherId: number) =>
+    post<SchoolGroup>(`/api/classes/${classId}/teachers/${teacherId}`),
+  removeTeacher: (classId: number, teacherId: number) =>
+    del(`/api/classes/${classId}/teachers/${teacherId}`),
 
     children: () => get<Child[]>('/api/children'),
     child: (id: number) => get<Child>(`/api/children/${id}`),
