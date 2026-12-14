@@ -1,8 +1,11 @@
 package se.yrgo.communicationservice.dto;
 
+import java.util.List;
 
 public record ChildDto(
         Long id,
-        Long classId
+        String firstName,
+        Long classId,
+        List<Long> parentIds
 ) {
 }

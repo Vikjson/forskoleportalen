@@ -52,6 +52,7 @@ public class NotificationService {
 
     /** Skapar samma notis till flera användare – en rad per användare. */
     public void notifyUsers(List<Long> userIds, String title, String message, String link) {
+        if (userIds == null || userIds.isEmpty()) return;
         List<Notification> notifications = userIds.stream()
                 .distinct()
                 .map(userId -> new Notification(userId, title, message, link))

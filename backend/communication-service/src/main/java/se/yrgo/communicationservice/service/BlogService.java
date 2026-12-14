@@ -9,6 +9,7 @@ import se.yrgo.communicationservice.data.BlogPostRepository;
 import se.yrgo.communicationservice.domain.BlogPost;
 import se.yrgo.communicationservice.dto.BlogPostDto;
 import se.yrgo.communicationservice.dto.BlogPostRequest;
+import se.yrgo.communicationservice.dto.ChildDto;
 import se.yrgo.communicationservice.security.CurrentUser;
 
 import java.util.List;
@@ -19,10 +20,14 @@ public class BlogService {
 
     private final BlogPostRepository repository;
     private final UserServiceClient userServiceClient;
+    private final NotificationService notificationService;
 
-    public BlogService(BlogPostRepository repository, UserServiceClient userServiceClient) {
+    public BlogService(BlogPostRepository repository,
+                       UserServiceClient userServiceClient,
+                       NotificationService notificationService) {
         this.repository = repository;
         this.userServiceClient = userServiceClient;
+        this.notificationService = notificationService;
     }
 
     /** Alla inlägg om ett barn. Kastar 403 om användaren inte har behörighet.
@@ -37,7 +42,7 @@ public class BlogService {
     }
 
     public BlogPostDto create(BlogPostRequest request) {
-        userServiceClient.getChild(request.childId());
+        ChildDto child = userServiceClient.getChild(request.childId());
 
         BlogPost post = new BlogPost();
         post.setChildId(request.childId());
@@ -46,7 +51,15 @@ public class BlogService {
         post.setImageUrl(request.imageUrl());
         post.setAuthorId(CurrentUser.id());
         post.setAuthorName(CurrentUser.name());
-        return BlogPostDto.from(repository.save(post));
+        BlogPost saved = repository.save(post);
+
+        notificationService.notifyUsers(
+                child.parentIds(),
+                "Nytt blogginlägg om " + child.firstName(),
+                saved.getTitle(),
+                "/children/" + child.id());
+
+        return BlogPostDto.from(saved);
     }
 
     public void delete(Long id) {
