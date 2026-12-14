@@ -13,6 +13,7 @@ import se.yrgo.scheduleservice.security.ChildAccessService;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.temporal.TemporalAdjusters;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -40,7 +41,8 @@ public class ScheduleService {
     }
 
     public ScheduleDto saveWeek(Long childId, SaveScheduleRequest request) {
-        ChildDto child = childAccessService.checkChildAccess(childId);
+        childAccessService.checkChildAccess(childId);
+
         LocalDate weekStart = request.weekStart();
         validate(weekStart, request.entries());
 
@@ -48,20 +50,47 @@ public class ScheduleService {
         Schedule schedule = scheduleRepository
                 .findByChildIdAndWeekStartDate(childId, weekStart)
                 .orElseGet(() -> new Schedule(childId, weekStart));
-        // Remove old entries
-        schedule.getScheduleEntries().clear();
+
+        // Keep track of dates included in the new request
+        Set<LocalDate> requestedDates = new HashSet<>();
+
         for (EntryRequest e : request.entries()) {
+            requestedDates.add(e.entryDate());
 
-            ScheduleEntry entry = new ScheduleEntry(
-                    e.entryDate(),
-                    e.dropOffTime(),
-                    e.pickUpTime(),
-                    e.note()
-            );
+            // Find an existing entry for this date
+            ScheduleEntry existingEntry = schedule.getScheduleEntries()
+                    .stream()
+                    .filter(entry -> entry.getEntryDate().equals(e.entryDate()))
+                    .findFirst()
+                    .orElse(null);
 
-            schedule.addEntry(entry);
+            if (existingEntry != null) {
+                // Update existing entry instead of inserting a duplicate
+                existingEntry.setDropOffTime(e.dropOffTime());
+                existingEntry.setPickUpTime(e.pickUpTime());
+                existingEntry.setNote(e.note());
+            } else {
+                // Insert only if this date does not already exist
+                ScheduleEntry newEntry = new ScheduleEntry(
+                        e.entryDate(),
+                        e.dropOffTime(),
+                        e.pickUpTime(),
+                        e.note()
+                );
+
+                schedule.addEntry(newEntry);
+            }
         }
+
+        // Remove entries that are no longer included in the request
+        for (ScheduleEntry entry : new ArrayList<>(schedule.getScheduleEntries())) {
+            if (!requestedDates.contains(entry.getEntryDate())) {
+                schedule.removeEntry(entry);
+            }
+        }
+
         Schedule saved = scheduleRepository.save(schedule);
+
         return toDto(saved);
     }
 
