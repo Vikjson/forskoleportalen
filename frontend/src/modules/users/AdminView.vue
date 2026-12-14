@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Person A: administration - barn (med vårdnadshavare), avdelningar (med lärare) och personal
 import { computed, onMounted, reactive, ref } from 'vue'
-import type { Child, SchoolClass, User } from '../../types'
+import type { Child, SchoolGroup, User } from '../../types'
 import { userApi, type ChildForm, type NewGuardian, type NewStaff } from './api'
 
 type Tab = 'children' | 'classes' | 'staff'
@@ -9,7 +9,7 @@ const tab = ref<Tab>('children')
 
 const staff = ref<User[]>([])
 const guardians = ref<User[]>([])
-const classes = ref<SchoolClass[]>([])
+const classes = ref<SchoolGroup[]>([])
 const children = ref<Child[]>([])
 const error = ref('')
 const message = ref('')
@@ -106,18 +106,18 @@ const createClass = () =>
     Object.assign(newClass, { name: '', description: '' })
   }, 'Avdelningen skapades')
 
-function availableTeachers(c: SchoolClass) {
+function availableTeachers(c: SchoolGroup) {
   return teachers.value.filter((t) => !c.teachers.some((ct) => ct.id === t.id))
 }
 
-async function addTeacher(c: SchoolClass) {
+async function addTeacher(c: SchoolGroup) {
   const teacherId = teacherToAdd[c.id]
   if (!teacherId) return
   await run(() => userApi.addTeacher(c.id, teacherId), `Läraren lades till på ${c.name}`)
   delete teacherToAdd[c.id]
 }
 
-function removeTeacher(c: SchoolClass, teacherId: number, name: string) {
+function removeTeacher(c: SchoolGroup, teacherId: number, name: string) {
   run(() => userApi.removeTeacher(c.id, teacherId), `${name} togs bort från ${c.name}`)
 }
 

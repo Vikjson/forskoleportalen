@@ -1,6 +1,6 @@
 // Person A: anrop till user-service (via gatewayen)
 import { del, get, post, put } from '../../api/http'
-import type { Child, Role, SchoolClass, User } from '../../types'
+import type { Child, Role, SchoolGroup, User } from '../../types'
 
 export interface NewStaff {
   email: string
@@ -38,11 +38,11 @@ export const userApi = {
   createStaff: (data: NewStaff) => post<User>('/api/users', data),
   deleteUser: (id: number) => del(`/api/users/${id}`),
 
-  classes: () => get<SchoolClass[]>('/api/classes'),
-  createClass: (name: string, description: string) => post<SchoolClass>('/api/classes', { name, description }),
+  classes: () => get<SchoolGroup[]>('/api/classes'),
+  createClass: (name: string, description: string) => post<SchoolGroup>('/api/classes', { name, description }),
   deleteClass: (id: number) => del(`/api/classes/${id}`),
   addTeacher: (classId: number, teacherId: number) =>
-    post<SchoolClass>(`/api/classes/${classId}/teachers/${teacherId}`),
+    post<SchoolGroup>(`/api/classes/${classId}/teachers/${teacherId}`),
   removeTeacher: (classId: number, teacherId: number) =>
     del(`/api/classes/${classId}/teachers/${teacherId}`),
 

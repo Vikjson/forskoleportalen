@@ -1,4 +1,3 @@
-// Små hjälpfunktioner för datum och tid (lokal tid, inte UTC).
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
@@ -13,7 +12,7 @@ export function parseIsoDate(s: string): Date {
 
 export function mondayOf(d: Date): string {
   const copy = new Date(d.getFullYear(), d.getMonth(), d.getDate())
-  const day = (copy.getDay() + 6) % 7 // måndag = 0
+  const day = (copy.getDay() + 6) % 7 // monday = 0
   copy.setDate(copy.getDate() - day)
   return toIsoDate(copy)
 }
