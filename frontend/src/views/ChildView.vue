@@ -35,11 +35,16 @@ watch(
     <section class="card">
       <div class="form-row">
         <div><label>Avdelning</label>{{ child.className ?? '–' }}</div>
-        <div><label>Född</label>{{ child.dateOfBirth ?? '–' }}</div>
-        <div><label>Vårdnadshavare</label>{{ child.parents.map((p) => p.name).join(', ') || '–' }}</div>
-        <div><label>Pedagoger</label>{{ child.teachers.map((t) => t.name).join(', ') || '–' }}</div>
+        <div>
+          <label>Vårdnadshavare (ID)</label>
+          {{ child.parentIds.join(', ') || '–' }}
+        </div>
+
+        <div>
+          <label>Pedagoger (ID)</label>
+          {{ child.teacherIds.join(', ') || '–' }}
+        </div>
       </div>
-      <p v-if="child.notes"><strong>Viktigt:</strong> {{ child.notes }}</p>
     </section>
 
     <WeekSchedule :key="`w${child.id}-${reloadKey}`" :child-id="child.id" />

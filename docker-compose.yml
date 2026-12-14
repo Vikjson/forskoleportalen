@@ -45,6 +45,13 @@ services:
     ports:
       - "6379:6379"
 
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - api-gateway
+
   communication-db:
     image: mysql:8.4
     environment:
