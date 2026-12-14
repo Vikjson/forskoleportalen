@@ -5,46 +5,56 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import se.yrgo.communicationservice.data.AnnouncementRepository;
+import se.yrgo.communicationservice.data.ParentGroupRepository;
 import se.yrgo.communicationservice.domain.Announcement;
+import se.yrgo.communicationservice.domain.ParentGroup;
 import se.yrgo.communicationservice.domain.TargetType;
 import se.yrgo.communicationservice.dto.AnnouncementDto;
 import se.yrgo.communicationservice.dto.AnnouncementRequest;
+import se.yrgo.communicationservice.security.CurrentUser;
 
 import java.util.List;
 
 @Service
 @Transactional
 public class AnnouncementService {
-
-    // OBS!!! Tillfällig testlärare som simulerar den som loggat in.
-    // TODO: ersätt med inloggad användare när user-service har inloggning
-    private static final Long TEMP_AUTHOR_ID = 1L;
-    private static final String TEMP_AUTHOR_NAME = "Inloggad lärare";
-
-
+    private final ParentGroupRepository groupRepository;
     private final AnnouncementRepository repository;
 
-    public AnnouncementService(AnnouncementRepository repository){
-        this. repository = repository;
+    public AnnouncementService(AnnouncementRepository repository, ParentGroupRepository groupRepository) {
+        this.repository = repository;
+        this.groupRepository = groupRepository;
     }
 
     @Transactional(readOnly = true)
-    public List<AnnouncementDto> findAll(){
-        return repository.findAllByOrderByCreatedAtDesc().stream()
+    public List<AnnouncementDto> findAll() {
+        List<Announcement> announcements;
+
+        if (CurrentUser.hasRole("PARENT")) {
+            announcements = repository.findFeedForParent(
+                    CurrentUser.id(),
+                    TargetType.ALL,
+                    TargetType.GROUP);
+
+        } else {
+            announcements = repository.findAllByOrderByCreatedAtDesc();
+        }
+
+        return announcements.stream()
                 .map(AnnouncementDto::from)
                 .toList();
     }
 
     @Transactional(readOnly = true)
-    public AnnouncementDto findById(Long id){
+    public AnnouncementDto findById(Long id) {
         return AnnouncementDto.from(getOrThrow(id));
     }
 
     public AnnouncementDto create(AnnouncementRequest request) {
         Announcement announcement = new Announcement();
         apply(announcement, request);
-        announcement.setAuthorId(TEMP_AUTHOR_ID);
-        announcement.setAuthorName(TEMP_AUTHOR_NAME);
+        announcement.setAuthorId(CurrentUser.id());
+        announcement.setAuthorName(CurrentUser.name());
         return AnnouncementDto.from(repository.save(announcement));
     }
 
@@ -75,8 +85,17 @@ public class AnnouncementService {
             if (request.targetId() == null) {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Välj vem utskicket ska gå till");
             }
+
             announcement.setTargetId(request.targetId());
-            announcement.setTargetName(request.targetName());
+
+            if (request.targetType() == TargetType.GROUP) {
+                ParentGroup group = groupRepository.findById(request.targetId())
+                        .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Gruppen finns inte"));
+                announcement.setTargetName(group.getName());
+            } else {
+                announcement.setTargetName(request.targetName());
+            }
+
         }
     }
 
