@@ -49,7 +49,7 @@ public class UserServiceClient {
         }
     }
 
-    public List<ChildDto> getAllChildren() {
+    public List<ChildDto> getAllMyChildren() {
         try {
             return restClient.get()
                     .uri("/api/children")

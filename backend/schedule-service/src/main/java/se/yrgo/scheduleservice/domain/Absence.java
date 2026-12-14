@@ -38,8 +38,8 @@ public class Absence {
     public Absence() {
     }
 
-    public Absence(Long id, @NotNull LocalDate fromDate, @NotNull LocalDate toDate, @NotNull AbsenceType type, String note) {
-        this.id = id;
+    public Absence(Long childId, @NotNull LocalDate fromDate, @NotNull LocalDate toDate, @NotNull AbsenceType type, String note) {
+        this.childId = childId;
         this.fromDate = fromDate;
         this.toDate = toDate;
         this.type = type;
