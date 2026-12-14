@@ -44,7 +44,8 @@ export async function logout() {
   }
 }
 
-export function hasRole(...roles: Role[]): boolean {
-    return !!auth.user && roles.includes(auth.user.role)}
+export function hasRole(role: Role): boolean {
+  return !!auth.user && auth.user.role === role
+}
 
-export const isStaff = () => hasRole('TEACHER', 'ADMIN')
+export const isStaff = () => (hasRole('TEACHER') || hasRole( 'ADMIN'))

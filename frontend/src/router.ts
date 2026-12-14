@@ -18,7 +18,7 @@ import NotificationsView from './modules/communication/NotificationsView.vue'
 declare module 'vue-router' {
   interface RouteMeta {
     public?: boolean
-    roles?: Role[]
+    role?: Role
   }
 }
 
@@ -32,7 +32,7 @@ export const router = createRouter({
     { path: '/attendance', component: AttendanceView },
     { path: '/feed', component: FeedView },
     { path: '/notifications', component: NotificationsView },
-    { path: '/admin', component: AdminView, meta: { roles: ['ADMIN'] } },
+    { path: '/admin', component: AdminView, meta: { role: 'ADMIN' } }, //TODO check use
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
 })
@@ -42,5 +42,5 @@ router.beforeEach(async (to) => {
   await initAuth() // kollar en gång om sessionscookien fortfarande gäller
   if (!to.meta.public && !auth.user) return '/login'
   if (to.path === '/login' && auth.user) return '/'
-  if (to.meta.roles && !hasRole(...to.meta.roles)) return '/'
+  if (to.meta.role && !hasRole(to.meta.role)) return '/' //TODO check use
 })

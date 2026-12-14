@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Person A: administration - barn (med vårdnadshavare), avdelningar (med lärare) och personal
 import { computed, onMounted, reactive, ref } from 'vue'
-import type { Child, SchoolClass, User } from '../../types'
+import type { Child, SchoolGroup, User } from '../../types'
 import { userApi, type ChildForm, type NewGuardian, type NewStaff } from './api'
 
 type Tab = 'children' | 'classes' | 'staff'
@@ -9,36 +9,25 @@ const tab = ref<Tab>('children')
 
 const staff = ref<User[]>([])
 const guardians = ref<User[]>([])
-const classes = ref<SchoolClass[]>([])
+const classes = ref<SchoolGroup[]>([])
 const children = ref<Child[]>([])
 const error = ref('')
 const message = ref('')
 
-const teachers = computed(() =>
-    staff.value.filter((u) => u.role === 'TEACHER')
-)
+const teachers = computed(() => staff.value.filter((u: User) => u.role === 'TEACHER'))
+
 async function load() {
   try {
-    const [all, cls, kids] = await Promise.all([
-      userApi.users(),
-      userApi.classes(),
-      userApi.children()
-    ])
-
-    staff.value = all.filter(
-        (u) => u.role === 'ADMIN' || u.role === 'TEACHER'
-    )
-
-    guardians.value = all.filter(
-        (u) => u.role === 'PARENT'
-    )
-
+    const [all, cls, kids] = await Promise.all([userApi.users(), userApi.classes(), userApi.children()])
+    staff.value = all.filter((u) => u.role === 'ADMIN' || u.role === 'TEACHER')
+    guardians.value = all.filter((u) => u.role === 'PARENT')
     classes.value = cls
     children.value = kids
   } catch (e) {
     error.value = (e as Error).message
   }
 }
+
 async function run(action: () => Promise<unknown>, success: string): Promise<boolean> {
   error.value = ''
   message.value = ''
@@ -83,8 +72,8 @@ function addNewGuardian() {
 function startEdit(c: Child) {
   editingId.value = c.id
   Object.assign(childForm, {
-    firstName: c.firstName,
-    lastName: c.lastName, classId: c.classId ?? null, parentIds: [...c.parentIds], newParents: [],
+    firstName: c.firstName, lastName: c.lastName, dateOfBirth: c.dateOfBirth ?? null, notes: c.notes ?? '',
+    classId: c.classId ?? null, parentIds: [...c.parentIds], newParents: [],
   })
   window.scrollTo({ top: document.getElementById('child-form')?.offsetTop ?? 0, behavior: 'smooth' })
 }
@@ -117,18 +106,18 @@ const createClass = () =>
     Object.assign(newClass, { name: '', description: '' })
   }, 'Avdelningen skapades')
 
-function availableTeachers(c: SchoolClass) {
+function availableTeachers(c: SchoolGroup) {
   return teachers.value.filter((t) => !c.teachers.some((ct) => ct.id === t.id))
 }
 
-async function addTeacher(c: SchoolClass) {
+async function addTeacher(c: SchoolGroup) {
   const teacherId = teacherToAdd[c.id]
   if (!teacherId) return
   await run(() => userApi.addTeacher(c.id, teacherId), `Läraren lades till på ${c.name}`)
   delete teacherToAdd[c.id]
 }
 
-function removeTeacher(c: SchoolClass, teacherId: number, name: string) {
+function removeTeacher(c: SchoolGroup, teacherId: number, name: string) {
   run(() => userApi.removeTeacher(c.id, teacherId), `${name} togs bort från ${c.name}`)
 }
 
@@ -171,7 +160,8 @@ onMounted(load)
           <tr v-for="c in children" :key="c.id">
             <td><RouterLink :to="`/children/${c.id}`">{{ c.firstName }} {{ c.lastName }}</RouterLink></td>
             <td>{{ c.className ?? '–' }}</td>
-            <td>{{ c.parentIds.join(', ') || '–' }}</td>            <td class="row">
+            <td>{{ c.parents.map((p) => p.name).join(', ') || '–' }}</td>
+            <td class="row">
               <button class="link" @click="startEdit(c)">Redigera</button>
               <button class="link" @click="remove('child', c.id, c.firstName)">Ta bort</button>
             </td>
@@ -285,7 +275,8 @@ onMounted(load)
           <tr v-for="u in staff" :key="u.id">
             <td>{{ u.firstName }} {{ u.lastName }}</td>
             <td>{{ u.email }}</td>
-            <td>{{ u.role === 'ADMIN' ? 'Admin' : 'Lärare' }}</td>            <td><button class="link" @click="remove('user', u.id, u.firstName)">Ta bort</button></td>
+            <td>{{ u.role === 'ADMIN' ? 'Admin' : 'Lärare' }}</td>
+            <td><button class="link" @click="remove('user', u.id, u.firstName)">Ta bort</button></td>
           </tr>
         </tbody>
       </table>
