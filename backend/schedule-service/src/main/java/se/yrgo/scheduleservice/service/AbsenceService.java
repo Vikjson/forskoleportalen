@@ -9,6 +9,7 @@ import se.yrgo.scheduleservice.data.AbsenceRepository;
 import se.yrgo.scheduleservice.domain.Absence;
 import se.yrgo.scheduleservice.dto.ScheduleDTO.*;
 import se.yrgo.scheduleservice.security.ChildAccessService;
+import se.yrgo.scheduleservice.security.CurrentUser;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -43,12 +44,35 @@ public class AbsenceService {
             );
         }
 
+        LocalDate today = LocalDate.now();
+        if (req.fromDate().isBefore(today)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Det går inte att anmäla frånvaro bakåt i tiden");
+        }
+
+        LocalDate latest = req.type() == Absence.AbsenceType.SICK
+                ? today.plusDays(3)
+                : today.plusMonths(8);
+        if (req.toDate().isAfter(latest)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Frånvaron kan anmälas till och med " + latest);
+        }
+
+        if (!absenceRepository.findOverlapping(child.id(), req.fromDate(), req.toDate()).isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    child.firstName() + " är redan frånvaroanmäld under perioden"
+            );
+        }
+
         Absence saved = absenceRepository.save(new Absence(
                 child.id(),
                 req.fromDate(),
                 req.toDate(),
                 req.type(),
-                req.note()
+                req.note(),
+                CurrentUser.id(),
+                CurrentUser.name()
         ));
 
         return toDto(saved);

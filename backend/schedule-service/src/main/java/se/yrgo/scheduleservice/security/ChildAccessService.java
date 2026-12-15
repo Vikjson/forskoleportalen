@@ -33,7 +33,9 @@ public class ChildAccessService {
                 && child.teacherIds() != null
                 && child.teacherIds().contains(userId);
 
-        if (!isParent && !isTeacher) {
+        boolean isAdmin = CurrentUser.hasRole("ADMIN");
+
+        if (!isParent && !isTeacher && !isAdmin) {
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
                     "You are not allowed to access this child");

@@ -30,13 +30,13 @@ public class AbsenceController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasRole('PARENT')")
+    @PreAuthorize("hasAnyRole('PARENT', 'TEACHER', 'ADMIN')")
     public AbsenceDto report(@Valid @RequestBody AbsenceRequest absenceRequest) {
         return absenceService.report(absenceRequest);
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAnyRole('TEACHER', 'ADMIN')")    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasAnyRole('PARENT', 'TEACHER', 'ADMIN')")    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         absenceService.delete(id);
     }

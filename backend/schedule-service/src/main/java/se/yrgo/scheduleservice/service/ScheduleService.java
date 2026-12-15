@@ -55,6 +55,9 @@ public class ScheduleService {
         Set<LocalDate> requestedDates = new HashSet<>();
 
         for (EntryRequest e : request.entries()) {
+            if (e.entryDate().isBefore(LocalDate.now())) {
+                continue; // passed days are locked
+            }
             requestedDates.add(e.entryDate());
 
             // Find an existing entry for this date
@@ -82,9 +85,10 @@ public class ScheduleService {
             }
         }
 
-        // Remove entries that are no longer included in the request
+        // Remove entries that are no longer included, but keep passed days
         for (ScheduleEntry entry : new ArrayList<>(schedule.getScheduleEntries())) {
-            if (!requestedDates.contains(entry.getEntryDate())) {
+            if (!entry.getEntryDate().isBefore(LocalDate.now())
+                    && !requestedDates.contains(entry.getEntryDate())) {
                 schedule.removeEntry(entry);
             }
         }
@@ -98,6 +102,9 @@ public class ScheduleService {
         Schedule schedule = scheduleRepository.findById(scheduleId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         childAccessService.checkChildAccess(schedule.getChildId());
+        if (schedule.getWeekStartDate().isBefore(LocalDate.now())) {
+            throw badRequest("Det går inte att ta bort ett schema för en vecka som har börjat");
+        }
         scheduleRepository.delete(schedule);
     }
 
@@ -105,6 +112,15 @@ public class ScheduleService {
         if (weekStart.getDayOfWeek() != DayOfWeek.MONDAY) {
             throw badRequest("weekStart måste vara en måndag");
         }
+
+        LocalDate today = LocalDate.now();
+        if (weekStart.plusDays(4).isBefore(today)) {
+            throw badRequest("Det går inte att ändra scheman för veckor som har passerat");
+        }
+        if (weekStart.isAfter(today.plusMonths(8))) {
+            throw badRequest("Schemat kan läggas högst åtta månader framåt");
+        }
+
         Set<LocalDate> dates = new HashSet<>();
         for (EntryRequest e : entries) {
             if (e.entryDate().isBefore(weekStart) || e.entryDate().isAfter(weekStart.plusDays(4))) {
@@ -118,6 +134,7 @@ public class ScheduleService {
             }
         }
     }
+
 
     static LocalDate monday(LocalDate date) {
         return date.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));

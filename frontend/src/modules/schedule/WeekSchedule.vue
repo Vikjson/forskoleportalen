@@ -5,7 +5,7 @@ import type { Absence, Child } from '../../types'
 import { scheduleApi } from './api'
 import { userApi } from '../users/api'
 import { hasRole } from '../../auth'
-import { addDays, mondayOf, weekdayName } from '../../utils'
+import { addDays, mondayOf, toIsoDate, weekdayName } from '../../utils'
 
 const props = defineProps<{ childId: number; childName?: string }>()
 const emit = defineEmits<{ saved: [] }>()
@@ -34,6 +34,8 @@ const saving = ref(false)
 const deleting = ref(false)
 
 const isParent = computed(() => hasRole('PARENT'))
+const today = toIsoDate(new Date())
+const weekPassed = computed(() => addDays(week.value, 4) < today)
 
 async function load() {
   error.value = ''
@@ -244,10 +246,13 @@ watch(
 
           <td>
             <input
+            <input
                 v-model="d.absent"
                 type="checkbox"
                 style="width: auto"
+                :disabled="d.date < today"
                 @change="toggleAbsent(d)"
+            />
             />
           </td>
 
@@ -255,7 +260,7 @@ watch(
             <input
                 v-model="d.dropOff"
                 type="time"
-                :disabled="d.absent"
+                :disabled="d.absent || d.date < today"
                 :required="!d.absent"
             />
           </td>
@@ -264,7 +269,7 @@ watch(
             <input
                 v-model="d.pickUp"
                 type="time"
-                :disabled="d.absent"
+                :disabled="d.absent || d.date < today"
                 :required="!d.absent"
             />
           </td>
@@ -272,7 +277,7 @@ watch(
           <td>
             <input
                 v-model="d.note"
-                :disabled="d.absent"
+                :disabled="d.absent || d.date < today"
                 placeholder="T.ex. mormor hämtar"
             />
           </td>
@@ -305,7 +310,7 @@ watch(
 
         <div class="row">
           <button
-              v-if="scheduleId !== null"
+              v-if="scheduleId !== null && week >= today"
               type="button"
               class="secondary"
               :disabled="saving || deleting"
@@ -314,7 +319,7 @@ watch(
             {{ deleting ? 'Tar bort...' : 'Ta bort schema' }}
           </button>
 
-          <button :disabled="saving || deleting">
+          <button :disabled="saving || deleting || weekPassed">
             {{ saving ? 'Sparar...' : 'Spara schema' }}
           </button>
         </div>
