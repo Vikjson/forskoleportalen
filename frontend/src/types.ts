@@ -89,7 +89,7 @@ export interface Absence {
 }
 
 // ----- communication-service (Person C) -----
-export type TargetType = 'ALL' | 'CLASS' | 'GROUP'
+export type TargetType = 'ALL' | 'SCHOOL_GROUP' | 'GROUP'
 
 export interface Announcement {
   id: number
