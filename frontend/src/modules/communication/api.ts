@@ -1,4 +1,3 @@
-// Person C: anrop till communication-service (via gatewayen)
 import { del, get, post, put } from '../../api/http'
 import type { Announcement, AppNotification, BlogPost, Group, TargetType } from '../../types'
 

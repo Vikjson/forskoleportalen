@@ -17,7 +17,7 @@ const message = ref('')
 const form = reactive({ title: '', content: '', targetType: 'ALL' as TargetType, targetId: null as number | null })
 const groupForm = reactive({ name: '', description: '', memberIds: [] as number[] })
 
-const targetLabel: Record<TargetType, string> = { ALL: 'Alla', CLASS: 'Avdelning', GROUP: 'Grupp' }
+const targetLabel: Record<TargetType, string> = { ALL: 'Alla', SCHOOL_GROUP: 'Avdelning', GROUP: 'Grupp' }
 
 async function load() {
   try {
@@ -39,7 +39,7 @@ async function publish() {
   message.value = ''
   try {
     const targetName =
-      form.targetType === 'CLASS' ? classes.value.find((c) => c.id === form.targetId)?.name ?? null : null
+      form.targetType === 'SCHOOL_GROUP' ? classes.value.find((c) => c.id === form.targetId)?.name ?? null : null
     await commApi.createAnnouncement({ ...form, targetId: form.targetType === 'ALL' ? null : form.targetId, targetName })
     Object.assign(form, { title: '', content: '', targetType: 'ALL', targetId: null })
     message.value = 'Informationen publicerades'
@@ -102,11 +102,11 @@ onMounted(load)
           <label>Mottagare</label>
           <select v-model="form.targetType" @change="form.targetId = null">
             <option value="ALL">Alla föräldrar</option>
-            <option value="CLASS">En avdelning</option>
+            <option value="SCHOOL_GROUP">En avdelning</option>
             <option value="GROUP">En grupp</option>
           </select>
         </div>
-        <div v-if="form.targetType === 'CLASS'">
+        <div v-if="form.targetType === 'SCHOOL_GROUP'">
           <label>Avdelning</label>
           <select v-model="form.targetId" required>
             <option v-for="c in classes" :key="c.id" :value="c.id">{{ c.name }}</option>

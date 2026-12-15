@@ -32,7 +32,7 @@ export interface Child {
     notes?: string | null
     classId?: number | null
     className?: string | null
-    parents: Person[]
+    guardians: Person[]
     teachers: Person[]
     parentIds: number[]
     teacherIds: number[]
@@ -89,7 +89,7 @@ export interface Absence {
 }
 
 // ----- communication-service (Person C) -----
-export type TargetType = 'ALL' | 'CLASS' | 'GROUP'
+export type TargetType = 'ALL' | 'SCHOOL_GROUP' | 'GROUP'
 
 export interface Announcement {
   id: number

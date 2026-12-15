@@ -39,46 +39,46 @@ INSERT INTO schedules (id, child_id, week_start_date, updated_by, updated_at) VA
 -- 2. DAILY SCHEDULE ENTRIES
 -- Five weekday entries for each child.
 -- =========================================================
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (1, 1, '2026-12-14', '08:00:00', '16:00:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (2, 1, '2026-12-15', '08:00:00', '16:00:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (3, 1, '2026-12-16', '08:00:00', '16:00:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (4, 1, '2026-12-17', '08:00:00', '16:00:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (5, 1, '2026-12-18', '08:00:00', '16:00:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (6, 2, '2026-12-14', '07:30:00', '16:30:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (7, 2, '2026-12-15', '07:30:00', '16:30:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (8, 2, '2026-12-16', '07:30:00', '16:30:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (9, 2, '2026-12-17', '07:30:00', '16:30:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (10, 2, '2026-12-18', '07:30:00', '16:30:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (11, 3, '2026-12-14', '08:15:00', '15:45:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (12, 3, '2026-12-15', '08:15:00', '15:45:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (13, 3, '2026-12-16', '08:15:00', '15:45:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (14, 3, '2026-12-17', '08:15:00', '15:45:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (15, 3, '2026-12-18', '08:15:00', '15:45:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (16, 4, '2026-12-14', '07:45:00', '16:15:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (17, 4, '2026-12-15', '07:45:00', '16:15:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (18, 4, '2026-12-16', '07:45:00', '16:15:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (19, 4, '2026-12-17', '07:45:00', '16:15:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (20, 4, '2026-12-18', '07:45:00', '16:15:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (21, 5, '2026-12-14', '08:30:00', '15:30:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (22, 5, '2026-12-15', '08:30:00', '15:30:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (23, 5, '2026-12-16', '08:30:00', '15:30:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (24, 5, '2026-12-17', '08:30:00', '15:30:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (25, 5, '2026-12-18', '08:30:00', '15:30:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (26, 6, '2026-12-14', '08:00:00', '16:30:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (27, 6, '2026-12-15', '08:00:00', '16:30:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (28, 6, '2026-12-16', '08:00:00', '16:30:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (29, 6, '2026-12-17', '08:00:00', '16:30:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (30, 6, '2026-12-18', '08:00:00', '16:30:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (31, 7, '2026-12-14', '07:30:00', '15:30:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (32, 7, '2026-12-15', '07:30:00', '15:30:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (33, 7, '2026-12-16', '07:30:00', '15:30:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (34, 7, '2026-12-17', '07:30:00', '15:30:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (35, 7, '2026-12-18', '07:30:00', '15:30:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (36, 8, '2026-12-14', '08:15:00', '16:00:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (37, 8, '2026-12-15', '08:15:00', '16:00:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (38, 8, '2026-12-16', '08:15:00', '16:00:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (39, 8, '2026-12-17', '08:15:00', '16:00:00', 'Regular preschool day');
-INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (40, 8, '2026-12-18', '08:15:00', '16:00:00', 'Regular preschool day');
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (1, 1, '2026-12-14', '08:00:00', '16:00:00', 'Mormor hämtar');
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (2, 1, '2026-12-15', '08:00:00', '16:00:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (3, 1, '2026-12-16', '08:00:00', '16:00:00', 'Kommer kanske bli försenad');
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (4, 1, '2026-12-17', '08:00:00', '16:00:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (5, 1, '2026-12-18', '08:00:00', '16:00:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (6, 2, '2026-12-14', '07:30:00', '16:30:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (7, 2, '2026-12-15', '07:30:00', '16:30:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (8, 2, '2026-12-16', '07:30:00', '16:30:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (9, 2, '2026-12-17', '07:30:00', '16:30:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (10, 2, '2026-12-18', '07:30:00', '16:30:00', 'Mormor hämtar');
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (11, 3, '2026-12-14', '08:15:00', '15:45:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (12, 3, '2026-12-15', '08:15:00', '15:45:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (13, 3, '2026-12-16', '08:15:00', '15:45:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (14, 3, '2026-12-17', '08:15:00', '15:45:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (15, 3, '2026-12-18', '08:15:00', '15:45:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (16, 4, '2026-12-14', '07:45:00', '16:15:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (17, 4, '2026-12-15', '07:45:00', '16:15:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (18, 4, '2026-12-16', '07:45:00', '16:15:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (19, 4, '2026-12-17', '07:45:00', '16:15:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (20, 4, '2026-12-18', '07:45:00', '16:15:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (21, 5, '2026-12-14', '08:30:00', '15:30:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (22, 5, '2026-12-15', '08:30:00', '15:30:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (23, 5, '2026-12-16', '08:30:00', '15:30:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (24, 5, '2026-12-17', '08:30:00', '15:30:00', 'Mormor hämtar');
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (25, 5, '2026-12-18', '08:30:00', '15:30:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (26, 6, '2026-12-14', '08:00:00', '16:30:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (27, 6, '2026-12-15', '08:00:00', '16:30:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (28, 6, '2026-12-16', '08:00:00', '16:30:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (29, 6, '2026-12-17', '08:00:00', '16:30:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (30, 6, '2026-12-18', '08:00:00', '16:30:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (31, 7, '2026-12-14', '07:30:00', '15:30:00', 'Mormor hämtar');
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (32, 7, '2026-12-15', '07:30:00', '15:30:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (33, 7, '2026-12-16', '07:30:00', '15:30:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (34, 7, '2026-12-17', '07:30:00', '15:30:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (35, 7, '2026-12-18', '07:30:00', '15:30:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (36, 8, '2026-12-14', '08:15:00', '16:00:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (37, 8, '2026-12-15', '08:15:00', '16:00:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (38, 8, '2026-12-16', '08:15:00', '16:00:00', null);
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (39, 8, '2026-12-17', '08:15:00', '16:00:00', 'Mormor hämtar');
+INSERT INTO schedule_entries (id, schedule_id, entry_date, drop_off_time, pick_up_time, note) VALUES (40, 8, '2026-12-18', '08:15:00', '16:00:00', null);
 
 -- =========================================================
 -- 3. ABSENCE REPORTS
@@ -89,11 +89,11 @@ INSERT INTO absences
     (id, child_id, from_date, to_date, type, note, created_at, reported_by, reported_by_name)
 VALUES
     (1, 4, '2026-12-14', '2026-12-15', 'SICK',
-     'Child has a cold.', '2026-12-13 18:20:00', 8, 'Ahmed Hassan'),
+     'Förkyld.', '2026-12-13 18:20:00', 8, 'Ahmed Hassan'),
     (2, 7, '2026-12-18', '2026-12-18', 'DAY_OFF',
-     'Family day off.', '2026-12-12 17:10:00', 12, 'Peter Öberg'),
+     'Familjeutflykt.', '2026-12-12 17:10:00', 12, 'Peter Öberg'),
     (3, 2, '2026-12-16', '2026-12-16', 'SICK',
-     'Not feeling well.', '2026-12-15 19:05:00', 5, 'Nisse Hult');
+     'Vaknade med feber.', '2026-12-15 19:05:00', 5, 'Nisse Hult');
 
 -- =========================================================
 -- 4. CHILD ATTENDANCE
