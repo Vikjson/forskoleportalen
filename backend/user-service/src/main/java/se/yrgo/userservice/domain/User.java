@@ -19,16 +19,10 @@ public class User {
     @Column(nullable = false)
     private String lastName;
     private String phone;
-    //        String personalIdentityNumber,
     @Enumerated(EnumType.STRING)
     private Role role;
 
-    @ManyToMany
-    @JoinTable(
-            name = "parents_children",
-            joinColumns = @JoinColumn(name = "user_id"),
-            inverseJoinColumns = @JoinColumn(name = "child_id")
-    )
+    @ManyToMany(mappedBy = "guardians")
     private Set<Child> children = new HashSet<>();
 
     @ManyToMany(mappedBy = "teachers")
