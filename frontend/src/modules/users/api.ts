@@ -19,7 +19,6 @@ export interface NewGuardian {
   password: string
 }
 
-/** Barn + vårdnadshavare: befintliga (parentIds) och/eller nya (newParents). Minst en krävs. */
 export interface ChildForm {
   firstName: string
   lastName: string

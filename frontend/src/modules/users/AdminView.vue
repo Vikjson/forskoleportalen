@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// Person A: administration - barn (med vårdnadshavare), avdelningar (med lärare) och personal
 import { computed, onMounted, reactive, ref } from 'vue'
 import type { Child, SchoolGroup, User } from '../../types'
 import { userApi, type ChildForm, type NewGuardian, type NewStaff } from './api'
@@ -160,7 +159,7 @@ onMounted(load)
           <tr v-for="c in children" :key="c.id">
             <td><RouterLink :to="`/children/${c.id}`">{{ c.firstName }} {{ c.lastName }}</RouterLink></td>
             <td>{{ c.className ?? '–' }}</td>
-            <td>{{ c.parents.map((p) => p.name).join(', ') || '–' }}</td>
+            <td>{{ c.guardians.map((g) => g.name).join(', ') || '–' }}</td>
             <td class="row">
               <button class="link" @click="startEdit(c)">Redigera</button>
               <button class="link" @click="remove('child', c.id, c.firstName)">Ta bort</button>

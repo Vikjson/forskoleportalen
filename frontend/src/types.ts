@@ -32,7 +32,7 @@ export interface Child {
     notes?: string | null
     classId?: number | null
     className?: string | null
-    parents: Person[]
+    guardians: Person[]
     teachers: Person[]
     parentIds: number[]
     teacherIds: number[]
