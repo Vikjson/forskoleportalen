@@ -2,6 +2,7 @@ package se.yrgo.scheduleservice.domain;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -30,6 +31,7 @@ public class Absence {
     @Enumerated(EnumType.STRING)
     private AbsenceType type;
     private String note;
+    @CreationTimestamp
     private LocalDateTime createdAt;
     private Long reportedBy;
     private String reportedByName;
@@ -38,12 +40,14 @@ public class Absence {
     public Absence() {
     }
 
-    public Absence(Long childId, @NotNull LocalDate fromDate, @NotNull LocalDate toDate, @NotNull AbsenceType type, String note) {
+    public Absence(Long childId, @NotNull LocalDate fromDate, @NotNull LocalDate toDate, @NotNull AbsenceType type, String note, Long reportedBy, String reportedByName) {
         this.childId = childId;
         this.fromDate = fromDate;
         this.toDate = toDate;
         this.type = type;
         this.note = note;
+        this.reportedBy = reportedBy;
+        this.reportedByName = reportedByName;
     }
 
     public Absence(Long id, Long childId, LocalDate fromDate, LocalDate toDate, AbsenceType type, String note, LocalDateTime createdAt, Long reportedBy) {

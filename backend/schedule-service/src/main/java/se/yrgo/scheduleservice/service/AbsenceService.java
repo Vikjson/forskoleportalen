@@ -9,6 +9,7 @@ import se.yrgo.scheduleservice.data.AbsenceRepository;
 import se.yrgo.scheduleservice.domain.Absence;
 import se.yrgo.scheduleservice.dto.ScheduleDTO.*;
 import se.yrgo.scheduleservice.security.ChildAccessService;
+import se.yrgo.scheduleservice.security.CurrentUser;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -48,7 +49,9 @@ public class AbsenceService {
                 req.fromDate(),
                 req.toDate(),
                 req.type(),
-                req.note()
+                req.note(),
+                CurrentUser.id(),
+                CurrentUser.name()
         ));
 
         return toDto(saved);
