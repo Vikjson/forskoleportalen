@@ -40,6 +40,13 @@ async function errorMessage(res: Response, path: string): Promise<string> {
         console.error(`[API Error] ${path} (${res.status})`)
     }
 
+    const title = typeof body?.title === 'string' ? body.title : ''
+    const detail = typeof body?.detail === 'string' ? body.detail : ''
+    if (title || detail) {
+        return [title, detail].filter(Boolean).join(': ')
+    }
+
+    if (typeof body?.message === 'string' && body.message) return body.message
     if (res.status === 400) return 'Någon information är inkorrekt. ' +
         'Kontrollera felstavningar, obligatoriska värden och dupliceringar.'
     if (res.status === 401) return 'Du är inte inloggad'

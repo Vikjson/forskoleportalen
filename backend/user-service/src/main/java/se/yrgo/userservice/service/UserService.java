@@ -51,12 +51,12 @@ public class UserService {
 
     public UserDto findById(@NonNull Long id) {
         if (id < 1) {
-            throw new IllegalArgumentException("Invalid ID parameter");
+            throw new IllegalArgumentException("Ogiltig ID-parameter");
         }
 
         Optional<User> user = userRepository.findById(id);
         if (user.isEmpty()) {
-            throw new EntityNotFoundException(String.format("User with ID %d not found.", id));
+            throw new EntityNotFoundException(String.format("Användare med ID %d hittades inte.", id));
         }
 
         return DtoMapper.toDto(user.get());
@@ -64,12 +64,12 @@ public class UserService {
 
     public UserDto findByEmail(@NonNull String email) {
         if (email.isBlank()) {
-            throw new IllegalArgumentException("Email parameter cannot be empty");
+            throw new IllegalArgumentException("E-postadress saknas.");
         }
 
         Optional<User> user = userRepository.findByEmail(email);
         if (user.isEmpty()) {
-            throw new EntityNotFoundException(String.format("User with email %s not found.", email));
+            throw new EntityNotFoundException(String.format("Användare med e-postadress %s hittades inte.", email));
         }
 
         return DtoMapper.toDto(user.get());
@@ -83,11 +83,11 @@ public class UserService {
         boolean isSelf = caller.getId().equals(id);
 
         if (!isAdmin && !isSelf) {
-            throw new AccessDeniedException("Users are only allowed to update their own profile.");
+            throw new AccessDeniedException("Användare får endast uppdatera sina egna användaruppgifter.");
         }
 
         User existing = userRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("User not found. Unable to update."));
+                .orElseThrow(() -> new EntityNotFoundException("Användaren hittades inte. Kunde inte uppdatera."));
 
         if (request.firstName() != null) {
             validateName(request.firstName());
@@ -119,7 +119,7 @@ public class UserService {
         validateUserRequestBody(request);
 
         if (checkUserExists(request.email())) {
-            throw new EntityExistsException("User already exists.");
+            throw new EntityExistsException("Användare finns redan.");
         }
 
         User created = userRepository.save(new User(
@@ -154,54 +154,54 @@ public class UserService {
 
     private void validatePhone(String phone) {
         if (phone.isBlank()) {
-            throw new IllegalArgumentException("Phone number can't contain only whitespaces.");
+            throw new IllegalArgumentException("Telefonnumret kan inte bestå av endast blanksteg.");
         }
 
         String regex = "[A-Za-z]";
         Pattern pattern = Pattern.compile(regex);
         Matcher matcher = pattern.matcher(phone);
         if (matcher.find()) {
-            throw new IllegalArgumentException("Alphabetic character(s) not allowed in phone number.");
+            throw new IllegalArgumentException("Inga alfabetiska tecken är tillåtna i telefonnumret.");
         }
     }
 
     private void validateName(String name) {
         if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("First and last name required.");
+            throw new IllegalArgumentException("För- och efternamn krävs.");
         }
 
         String regex = "[\\d!\"@#£¤$%€&/(){}\\[\\]=\\\\?+*|<>.,;:]";
         Pattern pattern = Pattern.compile(regex);
         Matcher matcher = pattern.matcher(name);
         if (matcher.find()) {
-            throw new IllegalArgumentException("Some character(s) in first or last name not allowed.");
+            throw new IllegalArgumentException("Namnet innehöll otillåtna tecken.");
         }
     }
 
     private void validateUserEmail(String email) {
         if (email == null || email.isBlank()) {
-            throw new IllegalArgumentException("Email is required.");
+            throw new IllegalArgumentException("E-postadress krävs.");
         }
 
         String emailRegex = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
         if (!email.matches(emailRegex)) {
-            throw new IllegalArgumentException("Invalid email format.");
+            throw new IllegalArgumentException("Ogiltigt format på e-postadress.");
         }
     }
 
     private void validatePassword(String password) {
         if (password == null || password.isBlank()) {
-            throw new IllegalArgumentException("Password must not be blank.");
+            throw new IllegalArgumentException("Lösenordet får inte vava tomt.");
         }
 
-        if (password.length() < 6) {
-            throw new IllegalArgumentException("Password has to be at least 6 characters.");
+        if (password.length() < 8) {
+            throw new IllegalArgumentException("Lösenordet måste vara minst 8 tecken långt.");
         }
     }
 
     public void delete(Long id) {
         User user = userRepository.findById(id).orElseThrow(() ->
-                new EntityNotFoundException("Deletion failed: User does not exist."));
+                new EntityNotFoundException("Användaren existerar inte."));
 
 //        childRepository.findByParentsId(id).forEach(c -> c.getParents().remove(user));
 //        classRepository.findByTeachersId(id).forEach(c -> c.getTeachers().remove(user));
@@ -211,7 +211,7 @@ public class UserService {
 
     public User getUser(Long id) {
         return userRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found."));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Användare hittades inte."));
     }
 
     public User createGuardian(@Valid NewGuardian newGuardian) {
@@ -231,7 +231,7 @@ public class UserService {
         }
 
         if (checkUserExists(user.getEmail())) {
-            throw new IllegalArgumentException("Guardian is already registered.");
+            throw new IllegalArgumentException("Vårdnadshavare redan registrerad.");
         }
 
         return userRepository.save(user);

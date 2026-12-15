@@ -40,7 +40,7 @@ public class AuthService {
             authentication = authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(email, loginRequest.password()));
         } catch (AuthenticationException e) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password.");
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Ogiltigt användarnamn eller lösenord.");
         }
 
         User user = userRepository.findByEmail(email).orElseThrow();

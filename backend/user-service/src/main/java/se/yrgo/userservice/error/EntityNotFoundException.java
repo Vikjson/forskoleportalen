@@ -4,7 +4,7 @@ import org.springframework.http.HttpStatus;
 
 public class EntityNotFoundException extends BusinessException {
     public EntityNotFoundException(String message) {
-        super(HttpStatus.NOT_FOUND, "Entity not found",
+        super(HttpStatus.NOT_FOUND, "Hittade inte resursen.",
                 message);
     }
 }
