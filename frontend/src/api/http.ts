@@ -45,6 +45,7 @@ async function errorMessage(res: Response, path: string): Promise<string> {
     if (res.status === 401) return 'Du är inte inloggad'
     if (res.status === 403) return 'Du saknar behörighet'
     if (res.status === 404) return 'Hittades inte'
+    if (res.status === 409) return 'Det går inte att utföra operationen. Något är troligtvis beroende av det du försöker ändra på.'
     if (res.status >= 500) return 'Tjänsten svarar inte just nu'
     return `Fel (${res.status})`
 }

@@ -37,6 +37,7 @@ export const userApi = {
 
     users: (role?: Role) => get<User[]>(role ? `/api/users?role=${role}` : '/api/users'),
     createStaff: (data: NewStaff) => post<User>('/api/users', data),
+    // updateStaff: (data: NewStaff) => put<User>('api/users', data),
     deleteUser: (id: number) => del(`/api/users/${id}`),
 
   classes: () => get<SchoolGroup[]>('/api/classes'),

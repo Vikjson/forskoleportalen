@@ -223,6 +223,13 @@ public class UserService {
                 newGuardian.phone(),
                 Role.PARENT);
 
+        validateUserEmail(user.getEmail());
+        validateName(user.getFirstName());
+        validateName(user.getLastName());
+        if (user.getPhone() != null) {
+            validatePhone(user.getPhone());
+        }
+
         if (checkUserExists(user.getEmail())) {
             throw new IllegalArgumentException("Guardian is already registered.");
         }
