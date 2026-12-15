@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// Person A: inloggning mot user-service (session-cookie)
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { setUser } from '../../auth'
@@ -10,12 +9,6 @@ const email = ref('')
 const password = ref('')
 const error = ref('')
 const loading = ref(false)
-
-const demoAccounts = [
-  { label: 'Admin', email: 'admin@forskola.se' },
-  { label: 'Lärare (Blåbär)', email: 'lisa@forskola.se' },
-  { label: 'Förälder (Elsa & Noah)', email: 'petra@exempel.se' },
-]
 
 async function submit() {
   error.value = ''
@@ -31,10 +24,6 @@ async function submit() {
   }
 }
 
-function useDemo(demoEmail: string) {
-  email.value = demoEmail
-  password.value = 'password123'
-}
 </script>
 
 <template>
@@ -54,15 +43,6 @@ function useDemo(demoEmail: string) {
         </div>
         <button :disabled="loading">{{ loading ? 'Loggar in…' : 'Logga in' }}</button>
       </form>
-    </div>
-    <div class="card">
-      <h3>Testkonton</h3>
-      <p class="muted">Lösenord för alla: password123</p>
-      <div class="row">
-        <button v-for="d in demoAccounts" :key="d.email" class="secondary" @click="useDemo(d.email)">
-          {{ d.label }}
-        </button>
-      </div>
     </div>
   </div>
 </template>
