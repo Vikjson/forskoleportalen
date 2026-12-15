@@ -53,7 +53,7 @@ onMounted(load)
         <th>In</th>
         <th>Ut</th>
         <th>Status</th>
-        <th></th>
+        <th v-if="isStaff()"></th>
       </tr>
       </thead>
       <tbody>
@@ -101,7 +101,7 @@ onMounted(load)
         </td>
 
         <!-- Actions -->
-        <td>
+        <td v-if="isStaff()">
           <button
               v-if="!r.absence && !r.checkedInAt"
               :disabled="busy === r.childId"
