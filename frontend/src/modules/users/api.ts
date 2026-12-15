@@ -1,4 +1,3 @@
-// Person A: anrop till user-service (via gatewayen)
 import { del, get, post, put } from '../../api/http'
 import type { Child, Role, SchoolGroup, User } from '../../types'
 
@@ -7,7 +6,7 @@ export interface NewStaff {
     password: string
     firstName: string
     lastName: string
-    phone?: string
+    phone?: string | null
     role: Extract<Role, 'ADMIN' | 'TEACHER'>
 }
 
@@ -15,7 +14,7 @@ export interface NewGuardian {
   firstName: string
   lastName: string
   email: string
-  phone?: string
+  phone?: string | null
   password: string
 }
 

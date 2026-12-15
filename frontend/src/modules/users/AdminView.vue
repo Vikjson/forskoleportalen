@@ -47,6 +47,11 @@ function remove(kind: 'user' | 'class' | 'child', id: number, name: string) {
   run(() => action(id), `${name} togs bort`)
 }
 
+function normalizePhone(phone?: string | null): string | null {
+  const trimmed = phone?.trim()
+  return trimmed ? trimmed : null
+}
+
 // ---------------- Barn ----------------
 const emptyChild = (): ChildForm => ({
   firstName: '', lastName: '', dateOfBirth: null, notes: '', classId: null, parentIds: [], newParents: [],
@@ -87,7 +92,14 @@ async function saveChild() {
     error.value = 'Barnet måste ha minst en vårdnadshavare'
     return
   }
-  const data = { ...childForm, dateOfBirth: childForm.dateOfBirth || null }
+  const data: ChildForm = {
+    ...childForm,
+    dateOfBirth: childForm.dateOfBirth || null,
+    newParents: childForm.newParents.map((g) => ({
+      ...g,
+      phone: normalizePhone(g.phone),
+    })),
+  }
   const name = childForm.firstName
   const ok = editingId.value
     ? await run(() => userApi.updateChild(editingId.value!, data), `${name} uppdaterades`)
@@ -124,7 +136,10 @@ function removeTeacher(c: SchoolGroup, teacherId: number, name: string) {
 const newStaff = reactive<NewStaff>({ email: '', password: '', firstName: '', lastName: '', phone: '', role: 'TEACHER' })
 const createStaff = () =>
   run(async () => {
-    await userApi.createStaff(newStaff)
+    await userApi.createStaff({
+      ...newStaff,
+      phone: normalizePhone(newStaff.phone),
+    })
     Object.assign(newStaff, { email: '', password: '', firstName: '', lastName: '', phone: '', role: 'TEACHER' })
   }, 'Personalen skapades')
 
@@ -133,6 +148,7 @@ function switchTab(t: Tab) {
   error.value = ''
   message.value = ''
 }
+
 
 onMounted(load)
 </script>
