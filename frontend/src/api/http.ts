@@ -25,7 +25,8 @@ export async function request<T>(path: string, options: RequestInit = {}): Promi
 async function errorMessage(res: Response): Promise<string> {
   try {
     const body = await res.json()
-    if (body?.message) return body.message
+      if (body?.message) return body.message
+      if (body?.detail) return body.detail
   } catch {
     /* tomt svar */
   }

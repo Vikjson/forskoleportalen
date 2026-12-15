@@ -44,6 +44,13 @@ public class AbsenceService {
             );
         }
 
+        if (!absenceRepository.findOverlapping(child.id(), req.fromDate(), req.toDate()).isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    child.firstName() + " är redan frånvaroanmäld under perioden"
+            );
+        }
+
         Absence saved = absenceRepository.save(new Absence(
                 child.id(),
                 req.fromDate(),
