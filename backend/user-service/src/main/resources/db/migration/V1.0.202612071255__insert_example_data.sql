@@ -5,7 +5,7 @@
 
 
 INSERT INTO `user` (`id`, `email`, `password_hash`, `first_name`, `last_name`, `phone`, `role`)
-VALUES (1,  'admin@school.com',            '$argon2id$v=19$m=16384,t=2,p=1$3AgkhSvYXYTKpIZS7skRAA$Xhp5GYoKSV90f+bbbCJEH5PBEZ+DtRko4nmt1p0byXo',   'System',  'Admin',      '555-0100', 'ADMIN'),
+VALUES (1,  'admin@school.com',            '$argon2id$v=19$m=16384,t=2,p=1$3AgkhSvYXYTKpIZS7skRAA$Xhp5GYoKSV90f+bbbCJEH5PBEZ+DtRko4nmt1p0byXo',   'Admin',  'Adminsson',      '555-0100', 'ADMIN'),
        (2,  'teacher.gustavsson@school.com', '$argon2id$v=19$m=16384,t=2,p=1$442tLL3B5iRDdGnoizyH6w$5PHNhEhC/Tc5XqxE0IgUkNYr4GpPVLuTDPRuYznHV4o', 'Sara',    'Gustavsson', '555-0101', 'TEACHER'),
        (3,  'teacher.lindberg@school.com', '$argon2id$v=19$m=16384,t=2,p=1$442tLL3B5iRDdGnoizyH6w$5PHNhEhC/Tc5XqxE0IgUkNYr4GpPVLuTDPRuYznHV4o', 'Michael', 'Lindberg',   '555-0102', 'TEACHER'),
        (4,  'lena.lamm@email.com',         '$argon2id$v=19$m=16384,t=2,p=1$bXtfI+gRhonijXrDMsvfJw$4YPTeq1xRLqhdeXcQ7w/x+RmUzLYeV0emlK3eFtO/04',  'Lena',    'Lamm',       '555-0201', 'PARENT'),
