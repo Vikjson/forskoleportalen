@@ -300,11 +300,11 @@ onMounted(load)
       <h2>Lägg till personal</h2>
       <form class="form" @submit.prevent="createStaff">
         <div class="form-row">
-          <input v-model="newStaff.firstName" placeholder="Förnamn" required />
-          <input v-model="newStaff.lastName" placeholder="Efternamn" required />
-          <input v-model="newStaff.email" type="email" placeholder="E-post" required />
-          <input v-model="newStaff.phone" placeholder="Telefon" />
-          <input v-model="newStaff.password" type="password" placeholder="Lösenord" required />
+          <input v-model="newStaff.firstName" placeholder="Förnamn" autocomplete="given-name" required />
+          <input v-model="newStaff.lastName" placeholder="Efternamn" autocomplete="family-name" required />
+          <input v-model="newStaff.email" type="email" placeholder="E-post" autocomplete="off" required />
+          <input v-model="newStaff.phone" type="tel" placeholder="Telefon" autocomplete="tel" />
+          <input v-model="newStaff.password" type="password" placeholder="Lösenord" autocomplete="new-password" required />
           <select v-model="newStaff.role">
             <option value="TEACHER">Lärare</option>
             <option value="ADMIN">Admin</option>
