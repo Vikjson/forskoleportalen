@@ -71,7 +71,7 @@ watch(() => form.fromDate, (from) => {
         </div>
         <div>
           <label>Till och med</label>
-          <input v-model="form.toDate" type="date" :min="form.fromDate" required />
+          <input v-model="form.fromDate" type="date" :min="today" required />
         </div>
       </div>
       <input v-model="form.note" placeholder="Kommentar (valfritt), t.ex. feber" />

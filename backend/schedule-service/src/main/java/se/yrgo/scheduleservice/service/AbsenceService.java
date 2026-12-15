@@ -44,6 +44,20 @@ public class AbsenceService {
             );
         }
 
+        LocalDate today = LocalDate.now();
+        if (req.fromDate().isBefore(today)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Det går inte att anmäla frånvaro bakåt i tiden");
+        }
+
+        LocalDate latest = req.type() == Absence.AbsenceType.SICK
+                ? today.plusDays(3)
+                : today.plusMonths(8);
+        if (req.toDate().isAfter(latest)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Frånvaron kan anmälas till och med " + latest);
+        }
+
         if (!absenceRepository.findOverlapping(child.id(), req.fromDate(), req.toDate()).isEmpty()) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
