@@ -36,8 +36,10 @@ onMounted(async () => {
 function status(childId: number) {
   const row = today.value[childId]
   if (row?.checkedOutAt) return { text: `Hämtad ${time(row.checkedOutAt)}`, cls: 'out' }
-  if (row?.checkedInAt) return { text: `På förskolan sedan ${time(row.checkedInAt)}`, cls: '' }
-  if (row?.absence) return { text: row.absence === 'SICK' ? 'Sjukanmäld i dag' : 'Ledig i dag', cls: 'out' }
+  if (row?.checkedInAt) {
+    const sick = row.absence === 'SICK' ? ' · Sjukanmäld' : ''
+    return { text: `På förskolan sedan ${time(row.checkedInAt)}${sick}`, cls: '' }
+  }  if (row?.absence) return { text: row.absence === 'SICK' ? 'Sjukanmäld i dag' : 'Ledig i dag', cls: 'out' }
   if (row?.plannedDropOff) return { text: `Schemalagd ${time(row.plannedDropOff)}–${time(row.plannedPickUp)}`, cls: 'none' }
   return { text: 'Inget schema i dag', cls: 'none' }
 }

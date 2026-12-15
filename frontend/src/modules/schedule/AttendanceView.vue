@@ -79,25 +79,13 @@ onMounted(load)
 
         <!-- Status -->
         <td>
-          <span v-if="r.absence === 'SICK'" class="pill out">
-            Frånvarande – Sjukanmäld
-          </span>
+          <span v-if="r.checkedOutAt" class="pill out">Hämtad</span>
+          <span v-else-if="r.checkedInAt" class="pill">På plats</span>
+          <span v-else-if="!r.absence" class="muted">Ej ankommen</span>
 
-              <span v-else-if="r.absence === 'DAY_OFF'" class="pill out">
-            Frånvarande – Ledig
-          </span>
-
-          <span v-else-if="r.checkedInAt && !r.checkedOutAt" class="pill">
-            På plats
-          </span>
-
-          <span v-else-if="r.checkedOutAt" class="pill out">
-            Hämtad
-          </span>
-
-          <span v-else class="muted">
-            Ej ankommen
-          </span>
+          <span v-if="r.absence" class="pill out">
+    {{ r.absence === 'SICK' ? 'Sjukanmäld' : 'Ledig' }}
+  </span>
         </td>
 
         <!-- Actions -->
@@ -110,7 +98,7 @@ onMounted(load)
           </button>
 
           <button
-              v-else-if="!r.absence && r.checkedInAt && !r.checkedOutAt"
+              v-else-if="r.checkedInAt && !r.checkedOutAt"
               class="secondary"
               :disabled="busy === r.childId"
               @click="check(r, 'out')">
