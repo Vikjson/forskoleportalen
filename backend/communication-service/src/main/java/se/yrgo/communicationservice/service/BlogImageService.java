@@ -22,6 +22,7 @@ public class BlogImageService {
 
     private final BlogImageRepository repository;
     private final UserServiceClient userServiceClient;
+    private static final String URL_PREFIX = "/api/blog/images/";
 
     public BlogImageService(BlogImageRepository repository, UserServiceClient userServiceClient) {
         this.repository = repository;
@@ -39,7 +40,7 @@ public class BlogImageService {
 
         BlogImage saved = repository.save(
                 new BlogImage(childId, contentType, file.getBytes(), CurrentUser.id()));
-        return new BlogImageDto("/api/blog/images/" + saved.getId());
+        return new BlogImageDto(URL_PREFIX + saved.getId());
     }
 
     /** Throws 403 if the user does not have access to the child in the image. */
@@ -49,5 +50,14 @@ public class BlogImageService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Bilden finns inte"));
         userServiceClient.getChild(image.getChildId());
         return image;
+    }
+
+    /** Deletes the uploaded image behind a blog post. Ignores posts without an uploaded image. */
+    public void deleteByUrl(String url, Long childId) {
+        if (url == null || !url.matches(URL_PREFIX + "\\d{1,18}")) {
+            return;
+        }
+        Long imageId = Long.valueOf(url.substring(URL_PREFIX.length()));
+        repository.deleteByIdAndChildId(imageId, childId);
     }
 }
