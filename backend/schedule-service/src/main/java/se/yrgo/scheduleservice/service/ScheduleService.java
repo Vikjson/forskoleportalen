@@ -8,7 +8,9 @@ import se.yrgo.scheduleservice.data.ScheduleRepository;
 import se.yrgo.scheduleservice.domain.Schedule;
 import se.yrgo.scheduleservice.domain.ScheduleEntry;
 import se.yrgo.scheduleservice.dto.ScheduleDTO.*;
+import se.yrgo.scheduleservice.messaging.ScheduleUpdatedEvent;
 import se.yrgo.scheduleservice.security.ChildAccessService;
+import se.yrgo.scheduleservice.security.CurrentUser;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -24,11 +26,13 @@ public class ScheduleService {
 
     private final ScheduleRepository scheduleRepository;
     private final ChildAccessService childAccessService;
+    private final NotificationProducer notificationProducer;
 
     public ScheduleService(ScheduleRepository scheduleRepository,
-                           ChildAccessService childAccessService) {
+                           ChildAccessService childAccessService, NotificationProducer notificationProducer) {
         this.scheduleRepository = scheduleRepository;
         this.childAccessService = childAccessService;
+        this.notificationProducer = notificationProducer;
     }
 
     @Transactional(readOnly = true)
@@ -41,7 +45,7 @@ public class ScheduleService {
     }
 
     public ScheduleDto saveWeek(Long childId, SaveScheduleRequest request) {
-        childAccessService.checkChildAccess(childId);
+        ChildDto child = childAccessService.checkChildAccess(childId);
 
         LocalDate weekStart = request.weekStart();
         validate(weekStart, request.entries());
@@ -94,6 +98,16 @@ public class ScheduleService {
         }
 
         Schedule saved = scheduleRepository.save(schedule);
+
+        notificationProducer.sendScheduleUpdated(
+                new ScheduleUpdatedEvent(
+                        child.id(),
+                        child.fullName(),
+                        weekStart,
+                        CurrentUser.name(),
+                        getRecipientIds(child)
+                )
+        );
 
         return toDto(saved);
     }
@@ -151,5 +165,12 @@ public class ScheduleService {
 
     private static ResponseStatusException badRequest(String msg) {
         return new ResponseStatusException(HttpStatus.BAD_REQUEST, msg);
+    }
+
+    private List<Long> getRecipientIds(ChildDto child) {
+        return java.util.stream.Stream.concat(
+                child.parentIds().stream(),
+                child.teacherIds().stream()
+        ).distinct().toList();
     }
 }
