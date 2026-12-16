@@ -28,8 +28,8 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         log.info("Operation failed due to existing data entry. Error: {}", ex.getMessage());
         return problem(
                 HttpStatus.BAD_REQUEST,
-                "Data overlap",
-               "One or more parameters conflicts with an existing data entry.");
+                "Överlappande data",
+               "Minst ett datafält konkurrerar med existerande användardata.");
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
@@ -37,8 +37,8 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         log.info("Invalid argument(s) encountered: {}", ex.getMessage());
         return problem(
                 HttpStatus.BAD_REQUEST,
-                "Invalid request parameters",
-                "Encountered error in request parameter(s): " + ex.getMessage());
+                "Ogiltig data",
+                "Ett fel uppstod p.g.a. ogiltiga parametrar: " + ex.getMessage());
     }
 
     @ExceptionHandler(AccessDeniedException.class)
@@ -46,8 +46,8 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         log.info("Access denied for request: " + ex.getMessage());
         return problem(
                 HttpStatus.FORBIDDEN,
-                "Access Denied",
-                "You do not have permission to access this resource."
+                "Nekad access",
+                "Du saknar rättigheter att nå resursen."
         );
     }
 
@@ -56,8 +56,8 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         String correlationId = UUID.randomUUID().toString();
         log.error("Unhandled exception, correlationId={}", correlationId, ex);
         ProblemDetail pd = problem(HttpStatus.INTERNAL_SERVER_ERROR,
-                "Internal server error",
-                "An unexpected error occurred. Quote the correlation ID when contacting support.");
+                "Serverfel",
+                "Oväntat fel inträffade. Kontakta supporten.");
         pd.setProperty("correlationId", correlationId);
         return pd;
     }

@@ -18,9 +18,12 @@ public class Child {
     private String lastName;
     private LocalDate dateOfBirth;
     private String notes;
-    @JsonIgnore
-    @ManyToMany(mappedBy = "children")
-    private Set<User> guardians = new HashSet<>();
+    @ManyToMany
+    @JoinTable(
+            name = "parents_children",
+            joinColumns = @JoinColumn(name = "child_id"),
+            inverseJoinColumns = @JoinColumn(name = "user_id")
+    )    private Set<User> guardians = new HashSet<>();
 
     @ManyToOne
     @JoinColumn(name = "class_id", nullable = false)

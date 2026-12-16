@@ -35,7 +35,7 @@ public class SchoolGroupService {
 
     public SchoolGroupDto findById(@NotNull Long id) {
         if (id < 1) {
-            throw new IllegalArgumentException("Invalid ID parameter.");
+            throw new IllegalArgumentException("Ogiltig ID-parameter.");
         }
 
         var group = schoolGroupRepository.findById(id).orElseThrow(() ->
@@ -57,7 +57,7 @@ public class SchoolGroupService {
 
     public SchoolGroupDto create(@Valid CreateSchoolGroupRequest request) {
         if (isExisting(request.name())) {
-            throw new IllegalArgumentException("A group with that name already exists.");
+            throw new IllegalArgumentException("Det finns redan en grupp med det namnet.");
         }
 
         return DtoMapper.toDto(schoolGroupRepository.save(new SchoolGroup(
@@ -89,8 +89,8 @@ public class SchoolGroupService {
 
         if (!existingGroup.getChildrenInClass().isEmpty()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
-                    "There are still children enrolled in this school class. " +
-                            "Please reassign the enrolled children to another school class before deleting this one.");
+                    "Det finns barn registrerade på denna avdelning. " +
+                            "Registrera dessa barn på en annan avdelning först, därefter kan denna avdelning tas bort.");
         }
 
         schoolGroupRepository.delete(existingGroup);
@@ -101,7 +101,7 @@ public class SchoolGroupService {
 
         User teacher = userService.getUser(teacherId);
         if (teacher.getRole() != Role.TEACHER) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "This user is not registered as a teacher.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Denna användare är inte registrerad som lärarpersonal.");
         }
 
         existingGroup.getTeachers().add(teacher);

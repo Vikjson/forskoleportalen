@@ -45,7 +45,7 @@ public class ChildService {
             case Role.ADMIN -> children = childRepository.findAll();
             case Role.TEACHER -> children = findAccessibleForTeacher();
             case Role.PARENT -> children = findAccessibleForParent();
-            default -> throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Access denied, user not authorized.");
+            default -> throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Åtkomst nekad, användaren är inte auktoriserad.");
         }
 
         return children.stream().map(DtoMapper::toDto).toList();
@@ -63,14 +63,14 @@ public class ChildService {
 
     public ChildDto findById(@NonNull Long id) {
         if (id < 1) {
-            throw new IllegalArgumentException("Invalid ID parameter.");
+            throw new IllegalArgumentException("Ogiltig ID-parameter.");
         }
 
         Child child = childRepository.findById(id).orElseThrow(() ->
-                new EntityNotFoundException("No child could be found with ID " + id));
+                new EntityNotFoundException("Inget barn med ID " + id + " hittades."));
 
         if (!canAccess(child)) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "User not authorized for procedure.");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Användare har inte tillåtelse till denna operation.");
         }
         return DtoMapper.toDto(child);
     }
@@ -89,7 +89,7 @@ public class ChildService {
 
     public ChildDto update(Long id, @Valid UpdateChildRequest request) {
         Child existing = childRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Child not found. Unable to update."));
+                .orElseThrow(() -> new EntityNotFoundException("Barn hittades inte. Kunde inte uppdatera."));
 
         if (isNotNullOrBlank(request.firstName())) {
             existing.setFirstName(request.firstName());
@@ -171,7 +171,7 @@ public class ChildService {
 
                 if (parent.getRole() != Role.PARENT) {
                     throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                            parent.getFullName() + " is not registered as a guardian/parent.");
+                            parent.getFullName() + " är inte registrerad som vårdnadshavare.");
                 }
                 guardians.add(parent);
             }
@@ -184,7 +184,7 @@ public class ChildService {
         }
 
         if (guardians.isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Child must have at least one guardian.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Barnet måste ha minst en vårdnadshavare.");
         }
 
         return guardians;
