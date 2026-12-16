@@ -8,6 +8,7 @@ import se.yrgo.scheduleservice.client.UserServiceClient;
 import se.yrgo.scheduleservice.data.AbsenceRepository;
 import se.yrgo.scheduleservice.domain.Absence;
 import se.yrgo.scheduleservice.dto.ScheduleDTO.*;
+import se.yrgo.scheduleservice.messaging.AbsenceReportedEvent;
 import se.yrgo.scheduleservice.security.ChildAccessService;
 import se.yrgo.scheduleservice.security.CurrentUser;
 
@@ -19,10 +20,12 @@ public class AbsenceService {
 
     private final AbsenceRepository absenceRepository;
     private final ChildAccessService childAccessService;
+    private final NotificationProducer notificationProducer;
 
-    public AbsenceService(AbsenceRepository absenceRepository, UserServiceClient userServiceClient, ChildAccessService childAccessService) {
+    public AbsenceService(AbsenceRepository absenceRepository, ChildAccessService childAccessService, NotificationProducer notificationProducer) {
         this.absenceRepository = absenceRepository;
         this.childAccessService = childAccessService;
+        this.notificationProducer = notificationProducer;
     }
 
     @Transactional(readOnly = true)
@@ -74,6 +77,18 @@ public class AbsenceService {
                 CurrentUser.id(),
                 CurrentUser.name()
         ));
+
+        notificationProducer.sendAbsenceReported(
+                new AbsenceReportedEvent(
+                        child.id(),
+                        child.fullName(),
+                        saved.getType().name(),
+                        saved.getFromDate(),
+                        saved.getToDate(),
+                        CurrentUser.name(),
+                        child.teacherIds()
+                )
+        );
 
         return toDto(saved);
     }
