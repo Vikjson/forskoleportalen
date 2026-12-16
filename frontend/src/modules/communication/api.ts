@@ -1,4 +1,4 @@
-import { del, get, post, put } from '../../api/http'
+import { del, get, post, put, request } from '../../api/http'
 import type { Announcement, AppNotification, BlogPost, Group, TargetType } from '../../types'
 
 export interface NewAnnouncement {
@@ -23,6 +23,13 @@ export const commApi = {
   createBlogPost: (childId: number, title: string, content: string, imageUrl: string | null) =>
     post<BlogPost>('/api/blog', { childId, title, content, imageUrl }),
   deleteBlogPost: (id: number) => del(`/api/blog/${id}`),
+
+    uploadBlogImage: (childId: number, file: File) => {
+        const body = new FormData()
+        body.append('childId', String(childId))
+        body.append('file', file)
+        return request<{ url: string }>('/api/blog/images', { method: 'POST', body })
+    },
 
   notifications: () => get<AppNotification[]>('/api/notifications'),
   unreadCount: () => get<{ count: number }>('/api/notifications/unread-count'),
