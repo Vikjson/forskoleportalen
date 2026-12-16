@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// Gemensam barnsida: info (Person A), schema + närvaro (Person B), blogg (Person C)
 import { ref, watch } from 'vue'
 import type { Child } from '../types'
 import { userApi } from '../modules/users/api'
@@ -36,14 +35,16 @@ watch(
       <div class="form-row">
         <div><label>Avdelning</label>{{ child.className ?? '–' }}</div>
         <div>
-          <label>Vårdnadshavare (ID)</label>
-          {{ child.parentIds.join(', ') || '–' }}
+          <label>Vårdnadshavare</label>
+          {{ child.guardians.map((g) => g.name).join(', ') || '–' }}
         </div>
 
         <div>
-          <label>Pedagoger (ID)</label>
-          {{ child.teacherIds.join(', ') || '–' }}
+          <label>Pedagoger</label>
+          {{ child.teachers.map((t) => t.name).join(', ') || '–' }}
         </div>
+
+        <div><label>Anteckningar</label>{{ child.notes ?? '–' }}</div>
       </div>
     </section>
 
