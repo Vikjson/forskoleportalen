@@ -21,13 +21,16 @@ public class BlogService {
     private final BlogPostRepository repository;
     private final UserServiceClient userServiceClient;
     private final NotificationService notificationService;
+    private final BlogImageService imageService;
 
     public BlogService(BlogPostRepository repository,
                        UserServiceClient userServiceClient,
-                       NotificationService notificationService) {
+                       NotificationService notificationService,
+                       BlogImageService imageService) {
         this.repository = repository;
         this.userServiceClient = userServiceClient;
         this.notificationService = notificationService;
+        this.imageService = imageService;
     }
 
     /** Alla inlägg om ett barn. Kastar 403 om användaren inte har behörighet.
@@ -65,6 +68,7 @@ public class BlogService {
     public void delete(Long id) {
         BlogPost post = getOrThrow(id);
         userServiceClient.getChild(post.getChildId());
+        imageService.deleteByUrl(post.getImageUrl(), post.getChildId());
         repository.delete(post);
     }
 
