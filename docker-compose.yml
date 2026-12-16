@@ -3,9 +3,9 @@ x-eureka-url-val: &eureka_url_value
 
 x-service-env: &service-env
   EUREKA_URL: *eureka_url_value
-#  ACTIVEMQ_URL: tcp://activemq:61616
-#  ACTIVEMQ_USER: admin
-#  ACTIVEMQ_PASSWORD: admin
+  ACTIVEMQ_URL: tcp://activemq:61616
+  ACTIVEMQ_USER: admin
+  ACTIVEMQ_PASSWORD: admin
   REDIS_HOST: redis
   REDIS_PORT: 6379
   TZ: Europe/Stockholm
@@ -45,6 +45,12 @@ services:
     ports:
       - "6379:6379"
 
+  activemq:
+    image: apache/activemq-classic:5.18.3
+    ports:
+      - "61616:61616"
+      - "8161:8161"
+
   frontend:
     build: ./frontend
     ports:
@@ -79,6 +85,8 @@ services:
         condition: service_healthy
       redis:
         condition: service_started
+      activemq:
+        condition: service_started
     restart: on-failure
 
   schedule-db:
@@ -105,6 +113,8 @@ services:
         eureka-server:
           condition: service_started
         redis:
+          condition: service_started
+        activemq:
           condition: service_started
       restart: on-failure
 
